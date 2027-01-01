@@ -1238,6 +1238,128 @@ def build_fig12_entanglement_and_n192():
     save_fig("fig12_entanglement_and_n192_scaleup", "".join(s))
 
 
+def build_fig13_adversarial_ring_and_v3():
+    """Exp 140: (a) Exact-MCMC-coupling 18-geometry & adversarial comparison at N=192 under Unified V3
+    (contrasting Exp 137's Astra-Ring16 loophole E=-4818 vs V3 E=+13968); (b) Live N=192 V3 HREX
+    spontaneous escape from BOTH Astra-Ring16 (d_g: 5.49->4.49, W: 0->-2.36) and 3-Layer KR (2.36->3.38, W: 0->-2.21)."""
+    W, H = 760, 350
+    s = [svg_header(W, H)]
+    s.append(f'<text x="380" y="23" text-anchor="middle" class="title" style="font-size:13.4px;">Adversarial 16-Block Causal-Ring Audit &amp; Unified V3 Covariant Fix at N = 192 (Exp. 140)</text>')
+
+    y0, ph = 58, 224
+
+    # -------- Left panel (a): Shifted-log Energy Comparison (Exact MCMC Couplings, n=64) --------
+    x0, pw0 = 96, 286
+    s.append(f'<text x="{x0+pw0/2}" y="45" text-anchor="middle" class="sub">(a) Unified V3 Action E_V3 (Exact MCMC Params)</text>')
+
+    shift = 1200.0
+    lmin, lmax = 2.45, 5.62
+    def lx(e_val):
+        return x0 + pw0 * (math.log10(max(e_val + shift, 300.0)) - lmin) / (lmax - lmin)
+
+    for e_tick, lbl in [(-800, "-800"), (0, "0"), (1000, "+1k"), (10000, "+10k"), (100000, "+100k")]:
+        xx = lx(e_tick)
+        col_g = "#94A3B8" if e_tick == 0 else C_LIGHT
+        sw_g = "1.2" if e_tick == 0 else "0.8"
+        da_g = ' stroke-dasharray="3,2"' if e_tick == 0 else ""
+        s.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y0+ph}" stroke="{col_g}" stroke-width="{sw_g}"{da_g}/>')
+        s.append(f'<text x="{xx:.1f}" y="{y0+ph+16}" text-anchor="middle" class="tick">{lbl}</text>')
+
+    geoms = [
+        ("4D-Flat (64×)", -802.7, C_TEAL),
+        ("4D-dS₄ (64×)", -683.8, C_BLUE),
+        ("2D-Flat", 301.3, C_GRAY),
+        ("1D-Chain", 548.9, C_GRAY),
+        ("SpBip-6×16", 669.3, C_AMBER),
+        ("Astra-Bip12", 783.4, C_AMBER),
+        ("3D-Flat", 885.6, C_GRAY),
+        ("5D-Flat (64×)", 1078.2, C_GRAY),
+        ("Disj-4D-×2", 3103.5, C_AMBER),
+        ("Astra-Ring16", 13968.1, C_RED),
+        ("KR-3Layer", 30812.5, C_RED),
+        ("4-Layer", 104403.6, C_RED),
+    ]
+    x_zero = lx(0.0)
+    row_h = ph / len(geoms)
+    bh = row_h * 0.64
+    for idx, (g, val, col) in enumerate(geoms):
+        cy = y0 + (idx + 0.5) * row_h
+        xv = lx(val)
+        fw = "700" if g in ("4D-Flat (64×)", "4D-dS₄ (64×)", "Astra-Ring16") else "400"
+        if val < 0:
+            s.append(f'<rect x="{xv:.1f}" y="{cy-bh/2:.1f}" width="{x_zero-xv:.1f}" height="{bh:.1f}" fill="{col}" rx="1.8" opacity="0.92"/>')
+            s.append(f'<text x="{x_zero+4:.1f}" y="{cy+3.3:.1f}" class="note" style="font-size:8.2px;font-weight:700;fill:{col};">{val:.0f}</text>')
+        else:
+            s.append(f'<rect x="{x_zero:.1f}" y="{cy-bh/2:.1f}" width="{max(3.0, xv-x_zero):.1f}" height="{bh:.1f}" fill="{col}" rx="1.8" opacity="0.88"/>')
+            v_txt = f"+{val:,.0f}"
+            if g == "Astra-Ring16":
+                v_txt = "+13,968 (was −4,818!)"
+            s.append(f'<text x="{xv+4:.1f}" y="{cy+3.3:.1f}" class="note" style="font-size:8.0px;font-weight:{fw};fill:{col if col==C_RED else "#334155"};">{v_txt}</text>')
+        s.append(f'<text x="{x0-6}" y="{cy+3.4:.1f}" text-anchor="end" class="tick" style="font-size:8.5px;font-weight:{fw};">{g}</text>')
+
+    s.append(f'<rect x="{x0}" y="{y0}" width="{pw0}" height="{ph}" fill="none" stroke="#334155" stroke-width="1"/>')
+    s.append(f'<text x="{x0+pw0/2}" y="{y0+ph+36}" text-anchor="middle" class="label">Unified V3 Action E_V3 (N = 192, Lower = Preferred)</text>')
+
+    # -------- Right panel (b): Phase-Space Escape Trajectory (d_glob vs QFT Propagator Slope W_slp) --------
+    x1, pw1 = 448, 294
+    s.append(f'<text x="{x1+pw1/2}" y="45" text-anchor="middle" class="sub">(b) Spontaneous Escape Into 4D Continuum (N = 192)</text>')
+    dmin, dmax = 2.0, 5.8
+    wmin, wmax = -2.85, 0.35
+    def ax1(d): return x1 + pw1 * (d - dmin) / (dmax - dmin)
+    def ay1(w): return y0 + ph * (wmax - w) / (wmax - wmin)
+
+    for dt in [2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5]:
+        xx = ax1(dt)
+        s.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y0+ph}" stroke="{C_LIGHT}" stroke-width="0.7"/>')
+        s.append(f'<text x="{xx:.1f}" y="{y0+ph+16}" text-anchor="middle" class="tick">{dt:.1f}</text>')
+    for wt in [0.0, -0.5, -1.0, -1.5, -2.0, -2.5]:
+        yy = ay1(wt)
+        s.append(f'<line x1="{x1}" y1="{yy:.1f}" x2="{x1+pw1}" y2="{yy:.1f}" stroke="{C_LIGHT}" stroke-width="0.8"/>')
+        s.append(f'<text x="{x1-6}" y="{yy+3.5:.1f}" text-anchor="end" class="tick">{wt:+.1f}</text>')
+
+    s.append(f'<rect x="{ax1(3.05):.1f}" y="{ay1(-1.15):.1f}" width="{ax1(4.55)-ax1(3.05):.1f}" height="{ay1(-2.60)-ay1(-1.15):.1f}" fill="{C_TEAL}" opacity="0.10" stroke="{C_TEAL}" stroke-width="0.9" stroke-dasharray="3,2" rx="4"/>')
+    s.append(f'<line x1="{ax1(4.0):.1f}" y1="{y0}" x2="{ax1(4.0):.1f}" y2="{y0+ph}" stroke="{C_NAVY}" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.55"/>')
+    s.append(f'<line x1="{x1}" y1="{ay1(-2.0):.1f}" x2="{x1+pw1}" y2="{ay1(-2.0):.1f}" stroke="{C_NAVY}" stroke-width="1.0" stroke-dasharray="4,3" opacity="0.55"/>')
+
+    s.append('<defs>'
+             f'<marker id="arrT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{C_TEAL}"/></marker>'
+             f'<marker id="arrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{C_BLUE}"/></marker>'
+             f'<marker id="arrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{C_RED}"/></marker>'
+             '</defs>')
+
+    # Trajectory 1: Astra-Ring16 (5.49, 0.00) -> V3 Ring16->4D (4.49, -2.36)
+    s.append(f'<line x1="{ax1(5.44):.1f}" y1="{ay1(-0.08):.1f}" x2="{ax1(4.55):.1f}" y2="{ay1(-2.26):.1f}" stroke="{C_BLUE}" stroke-width="2.2" marker-end="url(#arrB)"/>')
+    # Trajectory 2: Raw KR (2.36, +0.02) -> V3 KR->4D (3.38, -2.21)
+    s.append(f'<line x1="{ax1(2.41):.1f}" y1="{ay1(-0.06):.1f}" x2="{ax1(3.33):.1f}" y2="{ay1(-2.12):.1f}" stroke="{C_TEAL}" stroke-width="2.2" marker-end="url(#arrT)"/>')
+    # Unmodified Exp 137 trapped indicator: Ring16 (5.49, 0.08) -> Trapped (5.12, 0.08)
+    s.append(f'<line x1="{ax1(5.49):.1f}" y1="{ay1(0.10):.1f}" x2="{ax1(5.16):.1f}" y2="{ay1(0.10):.1f}" stroke="{C_RED}" stroke-width="1.6" stroke-dasharray="2,2" marker-end="url(#arrR)"/>')
+
+    pts = [
+        (4.16, -2.31, C_NAVY, "REF True 4D", -6, -8, "end"),
+        (2.36, 0.02, C_RED, "Raw KR (h=3)", 7, -6, "start"),
+        (5.49, 0.00, C_RED, "Astra-Ring16", 6, 15, "end"),
+        (5.12, 0.10, C_RED, "Exp137 TRAPPED", -6, -7, "end"),
+        (3.38, -2.21, C_TEAL, "V3 KR→4D", -4, 14, "middle"),
+        (4.49, -2.36, C_BLUE, "V3 Ring16→4D", 6, 14, "middle"),
+        (3.11, -1.24, "#0F766E", "V3 4D-seed (h=6)", 7, 3, "start"),
+    ]
+    for dv, wv, col, lbl, dx, dy, anc in pts:
+        r_c = 4.2 if "V3" in lbl or "True" in lbl else 3.5
+        s.append(f'<circle cx="{ax1(dv):.1f}" cy="{ay1(wv):.1f}" r="{r_c}" fill="{col}" stroke="#FFFFFF" stroke-width="0.9"/>')
+        s.append(f'<text x="{ax1(dv)+dx:.1f}" y="{ay1(wv)+dy:.1f}" text-anchor="{anc}" class="note" style="font-size:8.0px;font-weight:700;fill:{col};">{lbl}</text>')
+
+    s.append(f'<rect x="{x1+76}" y="{y0+32}" width="132" height="32" fill="#FFFFFF" fill-opacity="0.95" stroke="{C_LIGHT}" stroke-width="0.8" rx="3"/>')
+    s.append(f'<text x="{x1+142}" y="{y0+45}" text-anchor="middle" class="note" style="font-size:7.8px;font-weight:700;fill:{C_TEAL};">Ring16: −17,664 E melted!</text>')
+    s.append(f'<text x="{x1+142}" y="{y0+58}" text-anchor="middle" class="note" style="font-size:7.6px;fill:#334155;">KR: −33,432 E · 192/192 uniq</text>')
+
+    s.append(f'<rect x="{x1}" y="{y0}" width="{pw1}" height="{ph}" fill="none" stroke="#334155" stroke-width="1"/>')
+    s.append(f'<text x="{x1+pw1/2}" y="{y0+ph+36}" text-anchor="middle" class="label">Myrheim–Meyer Dimension d_glob (True 4D ≈ 4.0)</text>')
+    s.append(f'<text x="{x1-36}" y="{y0+ph/2}" text-anchor="middle" transform="rotate(-90 {x1-36} {y0+ph/2})" class="label">QFT Propagator Slope W_SJ (4D ≈ −2.0)</text>')
+
+    s.append('</svg>')
+    save_fig("fig13_adversarial_ring_and_unified_v3", "".join(s))
+
+
 if __name__ == "__main__":
     build_fig1_ds4_regions()
     build_fig2_continuum_convergence()
@@ -1251,3 +1373,4 @@ if __name__ == "__main__":
     build_fig10_hauptvermutung_embedding()
     build_fig11_curvature_matter_qft()
     build_fig12_entanglement_and_n192()
+    build_fig13_adversarial_ring_and_v3()
