@@ -1,0 +1,165 @@
+% SPDX-License-Identifier: LicenseRef-MITNC-AO-1.0
+% Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdfauthor={euphre},
+  pdftitle={Live 2025-2026 Falsification Audit, Downstream Cascade, and Bayesian MCMC Assessment of a Four-Input Geometric Blueprint}
+}
+
+\title{\textbf{Live 2025--2026 Falsification Audit, Downstream Cascade, and Bayesian MCMC Assessment of a Four-Input Geometric Blueprint}}
+\author{euphre}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We confront a four-input extra-dimensional geometric blueprint (curved-$S^2$ bulk with $q = 3$ Dirac monopole, warped 5D RS1 throat, and $\mathbb{Z}_2$ mirror brane) against live published 2025--2026 cosmological, astrophysical, and laboratory data (\textsc{ACT DR6}, \textsc{DES Y6}, \textsc{KiDS-Legacy}, \textsc{CMB-SPA + DESI DR2}, \textsc{Pantheon+} SNe, \textsc{ADMX Run~1D/2A}, \textsc{GQuEST}, \textsc{Super-Kamiokande}, and \textsc{LIGO O4}), propagate all forced updates through downstream nuclear/stellar/neutron-star/haloscope observables, and perform a four-chain Bayesian MCMC audit (\texttt{Exps.~117--119, 121, 124}).
+
+Four concrete, candid conclusions emerge: (1) \textsc{ACT DR6} (\texttt{arXiv:2503.14454}; $N_{\mathrm{eff}} = 2.89 \pm 0.11$ with BBN, $N_{\mathrm{idr}} < 0.134$ at $95\%$ CL) excludes our earlier mirror-brane temperature ratio $x = T'/T = 0.465$ at $+4.57\sigma$, forcing any surviving mirror brane to $x \le 0.30$--$0.32$ ($x = 0.300 \Rightarrow \Delta N_{\mathrm{eff}} = 0.060$, $N_{\mathrm{idr}} = 0.036$); (2) full four-chain MCMC ($\hat{R} < 1.008$) on a 24-point dataset (\textsc{CMB} + \textsc{ACT DR6} + 13-pt \textsc{DESI DR2} + 4 \textsc{Pantheon+} SNe + \textsc{SH0ES} + \textsc{DES Y6} + \textsc{KiDS-Legacy}) catches an axis-aligned coordinate-search artifact in our preliminary fit (\texttt{Exp.~119}), showing that \textsc{DESI DR2} pulls $\Lambda$CDM itself along the diagonal $\theta_*$ ridge to $\Omega_m = 0.2986, S_8 = 0.796$, so cooler mirror-DAO \emph{survives} cleanly ($P(N_{\mathrm{idr}}<0.134)=100\%$, $95\%$ upper $x < 0.245$, Normal Ordering $\sum m_\nu = 0.059$\,eV viable) and statistically ties $\Lambda$CDM ($\Delta\chi^2 = -0.56$, $\ln B_{10} = -0.76$ for free mirror vs.\ $-1.53$ for $w_0 w_a$CDM) rather than outperforming $\Lambda$CDM by $\Delta\chi^2 = -6.7$; (3) propagating $(x = 0.300, f_M = 2.1\%)$ downstream breaks zero channels, lifts mirror He-4 to $Y'_p = 63.4\%$ ($1\,M_\odot$ mirror stars burn out in $301$\,Myr), speeds up \textsc{ADMX Run~2A} ($1.4$--$2.0$\,GHz; $1.6423$\,GHz target, $97.9\%$ axion DM) by $+6.2\%$, and downgrades \textsc{Simons Observatory} $\Delta N_{\mathrm{eff}}$ reach from $7.0\sigma \to 1.2\sigma$; and (4) we separate uniquely minimal inputs ($q = 3$) from phenomenological corridors.
+\end{abstract}
+
+\section{Live 2025--2026 Experimental Pass/Kill Audit}
+
+Table~\ref{tab:live_audit} scores each locked blueprint prediction against published 2025--2026 measurements~\cite{ACTDR6ext,ACTDR6base,KiDSLegacy,DESY6,DESIDR2,ADMX1D,GQuEST2025} (\texttt{Exp.~118}). Previous exclusions ($x = 0.57 \to 0.465 \to \le 0.30$--$0.32$) are documented explicitly.
+
+\begin{table}[h!]
+\centering
+\caption{Live 2025--2026 experimental pass/kill scorecard (\texttt{Exp.~118}).}
+\label{tab:live_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Channel & Published 2025--2026 Bound & Blueprint Value & Verdict \\
+\midrule
+\textsc{ACT DR6} $N_{\mathrm{eff}}$ (old $x = 0.465$) & $2.89 \pm 0.11$ (w/ BBN) & $3.392$ ($\Delta N_{\mathrm{eff}} = 0.348$) & \textbf{KILLED ($+4.57\sigma$)} \\
+\textsc{ACT DR6} $N_{\mathrm{idr}}$ (old $x = 0.465$) & $< 0.134$ ($95\%$ CL) & $0.206$ ($\gamma'$ alone) & \textbf{KILLED ($1.54\times$ over)} \\
+\textsc{ACT DR6} $N_{\mathrm{eff}}$ (new $x = 0.300$) & $2.89 \pm 0.11$ (w/ BBN) & $3.104$ ($\Delta N_{\mathrm{eff}} = 0.060$) & PASS ($+1.95\sigma < 2\sigma$) \\
+\textsc{ACT DR6} $N_{\mathrm{idr}}$ (new $x = 0.300$) & $< 0.134$ ($95\%$ CL) & $0.036$ ($\gamma'$ alone) & PASS ($0.27\times$ limit) \\
+\textsc{DES Y6} $3\times 2\mathrm{pt}$ $S_8$ (2026) & $0.789 \pm 0.012$ & $0.794$--$0.797$ & PASS ($<0.7\sigma$) \\
+\textsc{KiDS-Legacy} $S_8$ (2025) & $0.815^{+0.016}_{-0.021}$ & $0.794$--$0.797$ & PASS ($-1.0\sigma$) \\
+\textsc{CMB-SPA + DESI DR2} $\sum m_\nu$ & $< 0.052$--$0.092\,\mathrm{eV}$ & $0.059\,\mathrm{eV}$ (NO) & WATCHLIST (viable in \texttt{Exp.~124}) \\
+\textsc{ADMX Run~1D} ($1.1$--$1.3$\,GHz) & Excl.\ $4.54$--$5.41\,\mu\mathrm{eV}$ & $1.6423$\,GHz ($6.792\,\mu\mathrm{eV}$) & ALIVE (Run~2A: $1.4$--$2.0$\,GHz) \\
+\textsc{GQuEST @ Caltech} (2025) & Active SNSPD build & $\alpha_{\mathrm{VZ}} \in [0.023, 0.35]$ vs.\ $0$ & LIVE ($2026$--$2028$) \\
+\textsc{Super-K} $p \to K^+\bar{\nu}$ & $> 5.9 \times 10^{33}$\,yr & $M_{\mathrm{KK}} \ge 8.27 \times 10^{11}$\,GeV & ALIVE (no excess) \\
+\textsc{LIGO O4} ($\sim 400$ events) & No confirmed echoes & $105.2$\,ms ($30\,M_\odot$, $25.36\,\ell_{\mathrm{Pl}}$) & ALIVE (watch O4/O5/ET-D) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Mirror-Brane Window and 4-Chain Bayesian MCMC Audit}
+
+With exact post-$e^+e^-$ coefficients $\Delta N_{\mathrm{eff}}(\gamma') = 4.403\,x^4$ and $\Delta N_{\mathrm{eff}}(3\nu') = 3.044\,x^4$ ($\Delta N_{\mathrm{eff}} = 7.447\,x^4$), \textsc{ACT DR6}~\cite{ACTDR6ext} requires $x \le 0.418$ from $N_{\mathrm{idr}} < 0.134$ and $x \le 0.307$ ($2\sigma$) from $N_{\mathrm{eff}} = 2.89 \pm 0.11$ (Figure~\ref{fig:act_mirror}).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_act_dr6_mirror_constraints.pdf}
+\caption{Live 2025--2026 observational constraints on the $\mathbb{Z}_2$ mirror-brane temperature ratio $x = T'/T$ (\texttt{Exp.~118}). (a) \textsc{ACT DR6} + BBN excludes $x = 0.465$ at $+4.57\sigma$ and bounds $x \le 0.31$--$0.33$. (b) Mirror-DAO $S_8(x)$ sits cleanly between \textsc{DES Y6} ($0.789$) and \textsc{KiDS-Legacy} ($0.815$).}
+\label{fig:act_mirror}
+\end{figure}
+
+\subsection{Self-Correcting \texttt{Exp.~119}: Diagonal $\theta_*$-Ridge MCMC and Bayesian Evidence (\texttt{Exp.~124})}
+Our preliminary coordinate-pattern search (\texttt{Exp.~119}) reported $\Delta\chi^2 = -6.68$ ($\Delta\mathrm{AIC} = -4.68$) for $x = 0.300, f_M = 2.1\%$ against $\Lambda$CDM ($\chi^2 = 48.58$). Auditing that likelihood with a full 4-chain covariance-adapted Metropolis--Hastings MCMC (\texttt{Exp.~124}, $\hat{R} < 1.008$, importance-sampled marginal likelihood $\ln Z$ with exact five-fluid Boltzmann ODE verification and smooth massive-neutrino transition $\rho_\nu(z)$) reveals an important methodological correction:
+\begin{itemize}
+  \item \textbf{Diagonal $\theta_*$ ridge:} Axis-aligned coordinate search in \texttt{Exp.~119} could not slide diagonally along the tight CMB $\theta_*$ degeneracy ($\Omega_m h^3 \approx \mathrm{const}$), trapping $\Lambda$CDM at $(\Omega_m = 0.307, H_0 = 67.88, S_8 = 0.814)$. Proper diagonal MCMC lets \textsc{DESI DR2} pull $\Lambda$CDM to $(\Omega_m = 0.2986, H_0 = 68.39)$, which \emph{automatically} lowers $S_8(\Lambda\mathrm{CDM}) = 0.796$, eliminating almost all tension with \textsc{DES Y6} ($0.789 \pm 0.012$) inside $\Lambda$CDM itself.
+  \item \textbf{24-point (+ \textsc{Pantheon+} SNe~\cite{Brout2022}) Bayesian Evidence:} Without SNe (20 pts), phantom $w_0 = -1.10$ artificially relieves \textsc{SH0ES} ($\chi^2 = 28.01$). Adding four compressed \textsc{Pantheon+} relative distance-modulus anchors ($z = 0.15, 0.35, 0.65, 1.00$) closes that phantom loophole cleanly ($w_0 = -0.90, w_a = -0.51$, matching \textsc{DESI DR2 + Pantheon+}). Table~\ref{tab:mcmc24} and Figure~\ref{fig:cascade_bayes}b show that cooler mirror-DAO \emph{survives} 2026 data with $P(N_{\mathrm{idr}} < 0.134) = 100.0\%$, $P(x \le 0.32) = 100.0\%$, and $95\%$ upper bound $x < 0.245$ ($\Delta N_{\mathrm{eff}} < 0.027$), statistically tying $\Lambda$CDM ($\Delta\chi^2 = -0.56$, $\ln B_{10} = -0.76$ free / $-1.45$ fixed, outperforming $w_0 w_a$CDM's $\ln B_{10} = -1.53$).
+  \item \textbf{Normal-Ordering Neutrino Mass ($\sum m_\nu = 0.059$\,eV):} Freeing $\sum m_\nu \ge 0$ in 24-pt MCMC ($\hat{R} < 1.008$) gives $95\%$ upper bounds $\sum m_\nu < 0.219$\,eV (Mirror $x = 0.300$, $P(\ge 0.059) = 56.5\%$) vs.\ $0.229$\,eV ($\Lambda$CDM, $63.0\%$), with Mirror edging $\Lambda$CDM by $\Delta\chi^2 = -0.59$ at $0.059$\,eV ($44.48$ vs.\ $45.08$).
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Full 4-chain MCMC ($\max\hat{R} \le 1.0078$) and importance-sampled Bayesian evidence $\ln B_{10}$ on the 24-point 2026 dataset (\textsc{CMB} + \textsc{ACT DR6} + 13-pt \textsc{DESI DR2} + 4 \textsc{Pantheon+} SNe + \textsc{SH0ES} + \textsc{DES Y6} + \textsc{KiDS-Legacy}, $\sum m_\nu = 0.06$\,eV, \texttt{Exp.~124}).}
+\label{tab:mcmc24}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccl@{}}
+\toprule
+Model & $k$ & $\chi^2_{\min}$ & $\Delta\mathrm{AIC}$ & $\Omega_m$ & $H_0$ & $S_8$ & $\ln B_{10}$ & Best-fit extras \\
+\midrule
+$\Lambda$CDM (ref) & 3 & 44.98 & $+0.00$ & 0.2986 & 68.39 & 0.796 & $+0.00$ & baseline \\
+$w_0 w_a$CDM & 5 & 39.15 & $-1.83$ & 0.2999 & 68.70 & 0.806 & $-1.53$ & $w_0=-0.90, w_a=-0.51$ \\
+Mirror $x = 0.300$ & 4 & 44.42 & $+1.44$ & 0.3001 & 68.59 & 0.797 & $-1.45$ & $f_M = 0.44\%$ \\
+Free Mirror $(x, f_M)$ & 5 & 44.83 & $+3.85$ & 0.2994 & 68.78 & 0.801 & $-0.76$ & $x = 0.329, f_M = 0.10\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Downstream Cascade Consistency at $(x = 0.300, f_M = 2.1\%)$ (\texttt{Exp.~121})}
+
+Propagating the \textsc{ACT DR6}-safe mirror point $(x = 0.300, f_M = 2.1\%, f_{\mathrm{axion}} = 97.9\%)$ through every downstream solver confirms \emph{zero} broken channels (Table~\ref{tab:cascade}, Figure~\ref{fig:cascade_bayes}a):
+\begin{enumerate}
+  \item \textbf{Mirror BBN and Dark Stellar Remnants:} Cooler mirror BBN ($t'_{\mathrm{nuc}} = 13.7$\,s vs.\ $234.2$\,s ours) drives mirror Helium-4 to $Y'_p = 63.4\%$ ($\mu' = 0.828$). Consequently, a $1\,M_\odot$ mirror star shines $16.1\times$ brighter and burns out in just $\mathbf{301\,\mathrm{Myr}}$ ($0.301$\,Gyr), converting nearly all early $>0.6\,M_\odot$ mirror stars into dark compact remnants today. Exact Peebles recombination shifts to $z'_{\mathrm{rec}} = 3{,}875$, and the mirror-QCD GW background drops safely to $\Omega_{\mathrm{GW}}h^2 = 1.11 \times 10^{-14}$.
+  \item \textbf{Two-Fluid GR TOV Neutron Stars~\cite{Read2009} and \textsc{ET-D} Tidal Reach:} Reducing $f_M$ from $5.0\% \to 2.1\%$ relieves maximum-mass pressure across all nuclear EOS: \textsc{APR4} ($M_{\max} = 2.137\,M_\odot$, $\Lambda_{1.4} = 213.1$, $\Delta\Lambda = -34.3$) and \textsc{MPA1} ($M_{\max} = 2.395\,M_\odot$, $\Lambda_{1.4} = 422.7$, $\Delta\Lambda = -59.5$) clear PSR~J0740 and GW170817 easily, and soft \textsc{SLy} rises from $1.930 \to 1.997\,M_\odot$. A single sky-averaged \textsc{ET-D} 40\,Mpc binary detects $f_M = 2.1\%$ at $3.5\sigma$ (\textsc{APR4})--$6.0\sigma$ (\textsc{MPA1}); stacking 10 events at 100\,Mpc reaches $4.4\sigma$--$7.5\sigma$.
+  \item \textbf{\textsc{ADMX Run~2A} Speedup and Honest CMB Re-Forecast:} Raising the QCD axion DM fraction from $95.0\% \to 97.9\%$ increases the \textsc{ADMX Run~2A} ($1.4$--$2.0$\,GHz) scan rate by $\mathbf{+6.2\%}$ at $1.6423$\,GHz (DFSZ $5\sigma$ in $13.73$\,min; $600$\,MHz band in $0.38$\,yr). Conversely, cooling $\Delta N_{\mathrm{eff}}$ from $0.348 \to 0.060$ downgrades \textsc{Simons Observatory} reach from $7.0\sigma \to \mathbf{1.20\sigma}$ (\textsc{CMB-S4}: $2.00\sigma$). Visible inflation (reheating ratio $\rho'_{\mathrm{rh}}/\rho_{\mathrm{rh}} = x^4 = 0.81\%$), Festina Lente, leptogenesis, proton decay, and $S^2$ moduli are $100\%$ invariant.
+\end{enumerate}
+
+\begin{table}[h!]
+\centering
+\caption{Downstream mirror-brane BBN, stellar, and two-fluid TOV cascade across $x$ (\texttt{Exp.~121}).}
+\label{tab:cascade}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$x$ & $f_M$ & $\Delta N_{\mathrm{eff}}$ & $t'_{\mathrm{nuc}}$\,[s] & $Y'_p$ & $\tau'_{1M_\odot}$\,[Gyr] & $z'_{\mathrm{rec}}$ & $\Omega_{\mathrm{GW}}^{\mathrm{QCD}} h^2$ & APR4 $M_{\max}$ & Status \\
+\midrule
+0.570 & 5.0\% & 0.781 & 59.1 & 46.0\% & 1.725 & 1982 & $1.57\times 10^{-12}$ & $2.069\,M_\odot$ & KILLED ($8.6\sigma$) \\
+0.465 & 5.0\% & 0.346 & 37.0 & 52.0\% & 0.980 & 2410 & $3.44\times 10^{-13}$ & $2.069\,M_\odot$ & KILLED ($4.6\sigma$) \\
+\textbf{0.300} & \textbf{2.1\%} & \textbf{0.060} & \textbf{13.7} & \textbf{63.4\%} & \textbf{0.301} & \textbf{3875} & $\mathbf{1.11\times 10^{-14}}$ & $\mathbf{2.137\,M_\odot}$ & \textbf{2026 LOCK} \\
+0.267 & 2.5\% & 0.038 & 10.4 & 66.0\% & 0.223 & 4281 & $4.40\times 10^{-15}$ & --- & ACT-safe \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_2026_cascade_and_bayesian.pdf}
+\caption{(a) Exact Fermi-ODE mirror BBN Helium-4 $Y'_p$ and $1\,M_\odot$ mirror-star burnout $\tau'_{\mathrm{MS}}$ across $x$ (\texttt{Exp.~121}). (b) Converged 4-chain 24-pt Bayesian evidence $\ln B_{10}$ including \textsc{Pantheon+} SNe (\texttt{Exp.~124}).}
+\label{fig:cascade_bayes}
+\end{figure}
+
+\section{Derivability Audit and Decisive Near-Term Falsification Calendar}
+
+Auditing every blueprint input (\texttt{Exp.~117}) separates mathematical necessity from phenomenological selection: (i) $q = 3$ ($N_{\mathrm{gen}} = 3$) is uniquely the \emph{minimal} integer giving both CKM CP violation and $SU(3)$ asymptotic freedom ($q = 4$--$8$ stay viable); (ii) $(N_{\mathrm{hid}} = 5.058, \alpha_6^{-1} = 4.170)$ lies on the 1-parameter curve $\alpha_{\mathrm{EM}}^{-1}(M_*) = N_{\mathrm{hid}}^2\alpha_6^{-1} = 106.8$; (iii) $k\pi R_c = 14.578$ sits in a narrow Goldberger--Wise corridor between \textsc{Super-K} and axion overclosure; and (iv) the $10^{120}$ cosmological constant remains open, requiring Bousso--Polchinski~\cite{BP2000} fine fluxes ($q_i \sim 0.05$--$0.10\,M_{\mathrm{Pl}}^2$, $J \sim 138$--$220$) or local four-form sequestering (\texttt{Exp.~102}).
+
+With \textsc{Simons Observatory} $\Delta N_{\mathrm{eff}}$ downgraded to $1.2\sigma$, decisive near-term falsification shifts squarely to four probes: \textbf{\textsc{ADMX Run~2A}} ($1.4$--$2.0$\,GHz; $1.6423$\,GHz DFSZ in $13.73$\,min), \textbf{\textsc{GQuEST @ Caltech}} ($2026$--$2028$), \textbf{\textsc{Euclid}/\textsc{Rubin}/\textsc{DESI DR3}} ($S_8$ and $\sum m_\nu$), and \textbf{\textsc{ET-D} / \textsc{Hyper-K} / tabletop \textsc{BMV}} ($2028$--$2035$).
+
+\section*{Reproducibility}
+All results derive from standalone pure-Python + NumPy scripts (zero external solvers) and reproduce from the repository root via:
+\begin{verbatim}
+for f in 117 118 119 121 124; do
+  python3 -W error::RuntimeWarning experiments/${f}_*.py
+done
+\end{verbatim}
+
+\begin{thebibliography}{10}
+\bibitem{ACTDR6ext} E.~Calabrese et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: DR6 Constraints on Extended Cosmological Models,'' \texttt{arXiv:2503.14454 [astro-ph.CO]} (2025).
+\bibitem{ACTDR6base} T.~Louis et al.\ (ACT Collaboration), ``The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and $\Lambda$CDM Parameters,'' \texttt{arXiv:2503.14452 [astro-ph.CO]} (2025).
+\bibitem{DESIDR2} DESI Collaboration, ``DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints,'' \texttt{arXiv:2503.14738 [astro-ph.CO]} (2025).
+\bibitem{KiDSLegacy} A.~H.~Wright et al.\ (KiDS Collaboration), ``KiDS-Legacy: Cosmological constraints from cosmic shear with the complete Kilo-Degree Survey,'' \texttt{arXiv:2503.19441 [astro-ph.CO]} (2025).
+\bibitem{DESY6} DES Collaboration, ``Dark Energy Survey Year 6 Results: Cosmological Constraints from Galaxy Clustering and Weak Lensing,'' \texttt{arXiv:2601.14559 [astro-ph.CO]} (2026).
+\bibitem{Brout2022} D.~Brout et al.\ (Pantheon+ Collaboration), ``The Pantheon+ Analysis: Cosmological Constraints,'' \emph{Astrophys.\ J.}\ \textbf{938}, 110 (2022), \texttt{arXiv:2202.04077 [astro-ph.CO]}.
+\bibitem{ADMX1D} M.~Guzzetti et al.\ (ADMX Collaboration), ``Improved Receiver Noise Calibration for ADMX Axion Search: 4.54 to 5.41~$\mu$eV,'' \emph{Phys.\ Rev.\ D}\ \textbf{111}, 092012 (2025), \texttt{arXiv:2411.07172 [hep-ex]}.
+\bibitem{GQuEST2025} S.~M.~Vermeulen et al., ``Photon-Counting Interferometry to Detect Geontropic Space-Time Fluctuations with GQuEST,'' \emph{Phys.\ Rev.\ X}\ \textbf{15}, 011034 (2025), \texttt{arXiv:2404.07524 [gr-qc]}.
+\bibitem{Read2009} J.~S.~Read, B.~D.~Lackey, B.~J.~Owen, and J.~L.~Friedman, ``Constraints on a phenomenologically parameterized neutron-star equation of state,'' \emph{Phys.\ Rev.\ D}\ \textbf{79}, 124032 (2009), \texttt{arXiv:0812.2163 [astro-ph]}.
+\bibitem{BP2000} R.~Bousso and J.~Polchinski, ``Quantization of four-form fluxes and dynamical neutralization of the cosmological constant,'' \emph{JHEP}\ \textbf{06}, 006 (2000), \texttt{hep-th/0004134}.
+\end{thebibliography}
+
+\end{document}

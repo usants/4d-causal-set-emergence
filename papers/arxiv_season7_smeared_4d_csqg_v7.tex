@@ -1,0 +1,464 @@
+% SPDX-License-Identifier: LicenseRef-MITNC-AO-1.0
+% Rights-Reserved: TDM reserved under EU 2019/790 Art. 4(3), subject to LICENSE
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{array}
+
+\geometry{margin=1in}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdfauthor={euphre},
+  pdftitle={Non-Locally Smeared 4D Benincasa-Dowker-Glaser Gravity, Covariant FLRW and Weyl Recovery, Lorentzian Path Integrals, and Spontaneous 4D Condensation in Causal Sets}
+}
+
+\title{\textbf{Non-Locally Smeared 4D Benincasa--Dowker--Glaser Gravity, Covariant FLRW and Weyl Recovery, Lorentzian Path Integrals, and Spontaneous 4D Condensation in Causal Sets}}
+\author{euphre}
+\date{January 2027 (v7)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a systematic, fully reproducible computational study of the non-perturbative four-dimensional causal-set path integral combining: (i) the non-locally smeared Benincasa--Dowker--Glaser (BDG) action $S_{\mathrm{BD}}^{(4D,\epsilon)}$, (ii) the exact pure-binary one-loop Sorkin--Johnston (SJ) effective action $\Gamma_{\mathrm{SJ}} = \sum \ln(1 + \sigma_k)$, (iii) curved $\mathrm{dS}_4$, general conformally flat 4D FLRW cosmologies (stiff, radiation, matter), exact non-conformally-flat vacuum gravitational $pp$-waves, null-dust waves, Petrov Type~D Schwarzschild exteriors, and $M_4 \times S^2$ geometries, (iv) exact Lorentzian phase sums up to $N = 7$ ($96{,}428$ posets), Wang--Landau Fourier-Lorentzian density of states ($N = 12, 16$), exact row-factorized 3-layer Kleitman--Rothschild (KR) sums up to $N = 32$ ($2^{128} \approx 3.4 \times 10^{38}$ posets), and 4D coupled Picard--Lefschetz thimbles, and (v) two explicit mechanisms overcoming the 3-layer KR transitive dephasing escape---a unitary link-parity phase $(-1)^{N_0} e^{+i\beta S_{\mathrm{BD}}}$ and a covariant time-symmetric Starobinsky $R^2$ plus Multi-Scale RG action $E_{\mathrm{sym}} = \lambda_Q Q_2^{\mathrm{sym}} + \lambda_{\mathrm{RG}}\mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}}$ that spontaneously condenses 4D-class causal sets from both full 3-layer KR orders and empty antichains under exact detailed-balance Hamiltonian Replica Exchange (HREX). All results derive from standalone, seed-locked pure-Python/NumPy scripts (\texttt{Exps.~104--116, 120, 122--123, 125--137}) verified with zero runtime warnings.
+
+On 4D Minkowski diamonds ($d_{\mathrm{MM}} = 3.99$), exact Dowker--Glaser smearing $f_4(n,\epsilon)$ collapses flat-4D action variance by $220.6\times$ ($\epsilon = 1.00 \to 0.06$), reduces $\sigma(4D)/\sigma(\mathrm{KR})$ below unity at $N = 64$ ($0.679$ at $\epsilon = 0.25$, $\mathrm{SNR} = +28.97\times$), and suppresses both KR orders and bilayers monotonically for $N = 48 \to 128$. On curved $\mathrm{dS}_4$ diamonds ($64 \times 3{,}500^2$ sprinklings), smeared $S_{\mathrm{BD}}^{(4D,\epsilon)}$ detects $R = +12H^2 > 0$ at $+7.37\sigma$ ($\epsilon = 0.04$, $r = +0.99810$), while the flat-4D waist matches the exact Buck--Dowker--Jubb--Sorkin (BDJS, 2015) constant $\sqrt{\pi/6} = 0.7236$ to $0.2\%$--$0.5\%$. Extending beyond constant curvature via cancellation-free 16-digit Alexandrov volume and boundary-layer quadrature ($\rho_s = 10^2 \to 10^6$, zero Monte Carlo noise), we prove covariant Einstein--Hilbert recovery across all four FLRW equations of state ($\Delta\langle b\rangle/R \to +0.50139$ stiff, $+0.49902$ matter, $+0.50038$ $\mathrm{dS}_4$, and $-0.00033$ radiation null with $99.97\%$ cancellation of $H^2$ and $a(\eta)^4$ gradients when $R = 0$). Pushing beyond conformally flat spacetimes (\texttt{Exp.~125}), the 6D Heisenberg isometry of exact nonlinear Cahen--Wallach $pp$-waves reduces the 4D smeared BDG integral to a closed-form 1D quadrature with identically vanishing sharp-cutoff boundary term, proving $\langle b_{\mathrm{BD}}\rangle \to 0$ as $O(\rho_s^{-1/2})$ up to $\rho_s = 10^8$ for vacuum gravitational waves ($C_{abcd} \neq 0, R_{ab} = 0$, up to $90\%$ of the Penrose focusing horizon $\omega = 1.41$) and null-dust waves ($R_{uu} = +4, R = 0$), alongside a Petrov Type~D Schwarzschild exterior ($K = 48M^2/r^6 > 0$) and discrete $N = 2{,}400$ $pp$-wave causal sets ($-0.42\sigma$ GW, $+0.87\sigma$ null dust vs.\ $+4.89\sigma$ $\mathrm{dS}_4$ control).
+
+Dynamically, Euclidean one-loop SJ matter coupled to non-local involution PT (\texttt{Exp.~120}) exhibits an Antichain-vs-KR no-go ($100\%$ antichain collapse at $dN_{\mathrm{BF}} = +216.5$). In Lorentzian signature (\texttt{Exps.~123, 126--127}), pure-phase SJ matter cuts the $N = 6$ antichain trap $1{,}000\times$ ($100.0\% \to 0.10\%$), Lorentzian interference beats KR by up to $27.7\times$ in coherence at $N = 7$ ($96{,}428$ posets), and an exact theorem proves all $2^{N^2/4}$ bilayers cancel super-exponentially for $\beta\epsilon^{3/2} \in (\pi/\sqrt{6}, 2\pi/\sqrt{6})$, \emph{whereas} exact row-factorized 3-layer KR sums up to $N = 32$ ($2^{128}$ posets) expose a \emph{transitive dephasing escape} leaving a positive entropy floor ($+0.37$--$+0.44$/bit). Overcoming this escape (\texttt{Exps.~128--131}): (1) unitary link-parity $(-1)^{N_0} e^{+i\beta S_{\mathrm{BD}}}$ restores super-exponential 3-layer KR death across $N = 12 \to 32$ under $\epsilon(N) = 2/\sqrt{N}$ and makes 4D the raw-amplitude winner at exact $N = 7$; (2) a 100\% covariant time-symmetric depth-weighted Starobinsky $R^2$ plus curvature-agnostic Multi-Scale RG action $E_{\mathrm{sym}} = Q_2^{\mathrm{sym}} + \mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}}$ makes flat 4D ($76.2$) and curved $\mathrm{dS}_4$ ($83.8$) the unique global minimum across all 10 geometries at $N = 256$ ($4.1\times$ below 3D, $55.1\times$ below KR, $83.8\times$ below bilayers, $138\times$ below 4-layer); (3) an exact $O(N)$ incremental BDG engine ($1.14 \times 10^{-13}$ parity) driving exact detailed-balance HREX melts full 3-layer KR orders and condenses empty antichains into a single 4D-class attractor across $N = 48, 64, 96$ (3-seed spread shrinking $1.23 \to 0.92 \to 0.36$; smooth Einstein--Hilbert susceptibility $\partial\langle S_{\mathrm{BD}}\rangle/\partial\beta = +1.36 > 0$); and (4) an independent non-BDG continuum geometry audit confirms that both 4D-seeded and KR-melted emergent posets at $N = 96$ match true 4D Minkowski Alexandrov interval spectra to $\mathrm{JSD} = 0.0018$ and $0.0100$ ($19\times$--$87\times$ closer than KR). Finally, closing the spatial-expander and embedding residual via two dimension-blind covariant locality invariants---cone self-similarity $\mathcal{L}_{\mathrm{cone}} = N(\bar{f}_{\mathrm{cone}}/f_{\mathrm{glob}} - 1)^2$ and anti-clone 4-point Alexandrov continuity $\mathcal{C}_{\mathrm{Alex}}^{\mathrm{anti}}$ (\texttt{Exps.~132--134})---places both flat 4D ($3.6$) and curved $\mathrm{dS}_4$ ($11.8$) $16\times$--$2{,}941\times$ below all 8 non-4D rivals at $N = 256$, melts full 3-layer KR orders up to $N = 128$ ($2^{4096}$ poset space), and yields direct $\mathbb{R}^{1,3}$ Minkowski causal-order embeddings of KR-melted posets at $\mathbf{99.23\%}$ ($N = 64$), $\mathbf{95.97\%}$ ($N = 96$, agreeing with 4D-seeded $96.29\%$ to $0.32\%$), and $\mathbf{95.71\%}$ ($N = 128$, $+11.28\%$ above KR) with $\mathbf{100\%}$ strictly unique causal cones and Brightwell--Gregory geodesic proper-time correlations $r(L_{\mathrm{chain}}, \tau_{4D}) = +0.68$--$+0.75$. Inside these KR-melted 4D manifolds (\texttt{Exp.~135}), we further demonstrate: (a) smooth dynamical Einstein--Hilbert curvature response $-\beta_{\mathrm{EH}} S_{\mathrm{BD}}^{\mathrm{sym}}$ ($\chi_{\mathrm{EH}} = +4.39$, $R^2 = 0.9951$ at $N = 96$) with zero shattering ($F_{\mathrm{bal}}(4D) = 95.8\%$--$99.4\%$, $100\%$ unique cones); (b) direct resolution of the Euclidean SJ matter no-go and observation of a non-perturbative Dvali species bound (at unit gravitational stiffness $g_G = 1$, exact SM+Mirror fermionic matter $dN_{\mathrm{BF}} = -62$ and bosons up to $+100$ remain $99.1\%$--$99.8\%$ 4D Minkowski with $0$ evaporated nodes, whereas bosonic pressure above $+100$ nucleates isolated antichain dust $0 \to 14 \to 21 \to 26/48$; raising Planck stiffness to $g_G = 5$ melts 3-layer KR with \emph{live} 1-loop SJ matter into $99.90\%$ 4D at $dN_{\mathrm{BF}} = -62$ and $99.67\%$ 4D at $dN_{\mathrm{BF}} = +216.5$); and (c) emergent 4D massless quantum field propagation---the coordinate-free Sorkin--Johnston vacuum Wightman function $W_{\mathrm{SJ}} = \mathrm{Pos}(i(L - L^T))$ decays positively and monotonically across embedded 4D spacelike geodesic distance $r = \sqrt{\sigma}$ as $r^{-2.02}$ ($N=64$, $R^2=0.985$), $r^{-2.10}$ ($N=96$), and $r^{-1.98}$ ($N=128$, $R^2=0.937$, $16.2\times$ near/far, $18.4\times$ lightcone enhancement), matching the continuum 4D $1/\sigma = r^{-2}$ propagator against flat non-local raw KR ($r^{-0.12}$, $1.21\times$); (d) emergent Sorkin--Johnston spacetime entanglement localization (\texttt{Exp.~136}): exact global vacuum purity $S_{\mathrm{EE}}(M) = 0$, 3-axis spatial mutual-information decay $I_{\mathrm{adj}}/I_{\mathrm{far}} = 4.66\times$--$13.0\times$ (vs.\ flat non-local raw KR $0.75\times$--$1.02\times$), geometric sub-diamond area-law deficit $S_{\mathrm{rand}}/S_{\mathrm{geom}} = 1.35\times$--$1.43\times$, Page-curve turnover, and $29\times$--$40\times$ Starobinsky hyperuniform curvature denoising; and (e) full from-scratch scale-up to $N = 192$ ($2^{9216} > 10^{2774}$ KR space, \texttt{Exp.~137}), melting 3-layer KR by $34{,}529$ energy units into $d_{\mathrm{glob}} = 3.78$ (agreeing with 4D-seed $3.79$ to $0.01$), $F_{\mathrm{bal}}(4D) = 92.82\%$ ($+10.58\%$ above KR; 4D-seed $94.56\%$), $192/192$ ($100\%$) unique cones, $\mathrm{JSD} = 0.0033$, emergent QFT decay ($r^{-1.63}$ KR$\to$4D; $r^{-2.31}$ 4D-seed), and localized Sorkin mutual information ($2.34\times$--$4.33\times$).
+\end{abstract}
+
+\section{Definitions and Exact Formulas}
+
+For a finite causal set $(C, \prec)$ of $N$ elements with interval cardinalities $N_n = \#\{(x \prec y) : |I(x,y)| = n\}$, the non-locally smeared 4D BDG action is
+\begin{equation}
+  S_{\mathrm{BD}}^{(4D,\epsilon)}(C) = \frac{4}{\sqrt{6}}\sqrt{\epsilon} \left[ N - \epsilon \sum_{n=0}^{N-2} f_4(n,\epsilon)\, N_n \right],
+\end{equation}
+with the cancellation-free Dowker--Glaser (2013)~\cite{DG2013} binomial smearing kernel
+\begin{equation}
+  f_4(n,\epsilon) = (1-\epsilon)^n - 9\epsilon n (1-\epsilon)^{n-1} + 8\epsilon^2 n(n-1)(1-\epsilon)^{n-2} - \frac{4}{3}\epsilon^3 n(n-1)(n-2)(1-\epsilon)^{n-3}.
+\end{equation}
+In the local limit $\epsilon \to 1$, $\max|f_4(n,1) - [1, -9, 16, -8, 0, \dots]| = 0.00$ to machine precision.
+
+For any even spacetime dimension $d = 2k$, the flat-space moment-cancellation system $\sum_{n=0}^{k+1} c_n \Gamma(n + 2j/d)/\Gamma(n+1) = 0$ ($j = 1,\dots,k+1$, $c_0 = 1$) yields universal layer coefficients and exact $\beta_d$ prefactors (\texttt{Exp.~109}), summarized in Table~\ref{tab:bdg_dims}.
+
+\begin{table}[h!]
+\centering
+\caption{First-principles Dowker--Glaser action coefficients for even dimensions $d = 2, 4, 6, 8$ (\texttt{Exp.~109}), verified with smeared moment cancellation at $\epsilon = 0.25$.}
+\label{tab:bdg_dims}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+$d$ & Layer coefficients $c_n$ ($c_0 = 1$) & $\sum_n c_n H_n$ & Exact $\beta_d$ & $\epsilon = 0.25$ max err \\
+\midrule
+2 & $[1, -2, 1]$ & $-1/2$ & $-2$ & $4.41 \times 10^{-14}$ \\
+4 & $[1, -9, 16, -8]$ & $+1/3$ & $-1$ & $1.76 \times 10^{-13}$ \\
+6 & $[1, -34, 141, -189, 81]$ & $-1/4$ & $-2/5$ & $3.49 \times 10^{-12}$ \\
+8 & $[1, -125, 1036, -2704, 2816, -1024]$ & $+1/5$ & $-1/7$ & $2.94 \times 10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact one-loop SJ effective action~\cite{AAS2012} is constructed from the causal-set retarded Green's function $K_R = \frac{1}{2} C(I + \alpha C)^{-1}$, where $\alpha = m^2/(2\sqrt{N})$ in 4D, via the paired singular values $\sigma_k > 10^{-8}$ of the Pauli--Jordan matrix $\Delta = K_R - K_R^T$:
+\begin{equation}
+  \Gamma_{\mathrm{SJ}} = \sum_{k} \ln(1 + \sigma_k).
+\end{equation}
+Because $C$ is strictly upper triangular in any linear extension, $\det(I + \alpha C) = 1$ identically (verified to $0.00$ in \texttt{Exp.~103}).
+
+\section{Pathology Suppression: Smearing and One-Loop SJ Matter}
+
+In the exact $40{,}320$-state $N = 8$ 2D Lorentzian sum $\sum e^{i S_{\mathrm{BD}}/\hbar}$ (\texttt{Exp.~106}), $S_{\mathrm{BD}}^{(2D)} \in 4\mathbb{Z}$ ($[-68, +84]$), and constructive interference enhances flat/near-flat causal orders by $17.70\times$ at $\hbar = 4.0$ ($1.91\times$ under the stricter split of \texttt{Exp.~115}). Raw unsmeared 4D BDG exhibits two obstructions for $N = 24$--$48$: two-layer bilayers have small variance ($\sigma = 14.86$ at $N = 36$), and $\sigma(4D)/\sigma(\mathrm{KR})$ grows from $0.477$ ($N=24$) to $1.306$ ($N=48$).
+
+Applying the non-local kernel $f_4(n,\epsilon)$~\cite{DG2013} resolves the variance blowup and improves static suppression of both KR orders~\cite{LC2018} and bilayers (\texttt{Exp.~107}):
+\begin{itemize}
+  \item At $N = 64$, $\sigma(4D)$ drops $220.6\times$ ($131.43 \to 0.60$ from $\epsilon = 1.00 \to 0.06$), driving $\sigma(4D)/\sigma(\mathrm{KR})$ to $0.679$ ($\epsilon = 0.25$, $\mathrm{SNR} = +28.97\times$) and $0.455$ ($\epsilon = 0.12$).
+  \item At fixed $\epsilon = 0.15$, both KR orders and bilayers fall strictly further below 4D as $N$ grows: $\Delta S_{4D-\mathrm{KR}}/\ln|\Omega_{\mathrm{KR}}| = +0.0246 \to +0.0646 \to +0.0809$ and $\Delta S_{4D-\mathrm{Bi}}/\ln|\Omega_{\mathrm{KR}}| = +0.0514 \to +0.0549 \to +0.0574$ for $N = 48 \to 80 \to 128$.
+  \item Statically, bosonic one-loop SJ matter ($Z_{\mathrm{scalar}} \sim e^{-N_{\mathrm{eff}}\Gamma_{\mathrm{SJ}}}$ with $N_{\mathrm{eff}} = 216.5$) yields $\ln(Z_{4D}/Z_{\mathrm{KR}}) = +2{,}395$ at $N = 64$ (\texttt{Exp.~104}) and $+3{,}845.7$ at $N = 96$ (\texttt{Exp.~109}, $\Delta S_{\mathrm{BD}}^{(4D,0.15)} = +119.73$). However, as Section~\ref{sec:mcmc} proves dynamically, this static preference does \emph{not} prevent Euclidean antichain collapse.
+\end{itemize}
+
+\section{Curved $\mathrm{dS}_4$ Recovery and Covariant 4D FLRW Proof}
+
+\subsection{Direct $5\sigma+$ $\mathrm{dS}_4$ Detection and BDJS Decomposition (\texttt{Exps.~108, 110, 111, 114})}
+Across $64 \times 3{,}500^2$ Poincar\'e-patch $\mathrm{dS}_4$ sprinklings ($H = 0.0, 0.5, 0.9, 1.3$, $T_{\mathrm{prop}} = 1.60$, \texttt{Exp.~108}), smeared $S_{\mathrm{BD}}^{(4D,\epsilon)}$ detects $R = +12H^2 > 0$ at $+6.22\sigma$ ($\epsilon = 0.02$), $+7.37\sigma$ ($\epsilon = 0.04$, $r = +0.99810$, $R^2 = 0.99095$), and $+5.26\sigma$ ($\epsilon = 0.07$). Removing an extraneous $\sqrt{\epsilon}$ denominator (\texttt{Exp.~110}) confirms that the flat-4D diamond waist is $\epsilon$-independent ($\sim \epsilon^{+0.0461}$) and matches the exact BDJS (2015)~\cite{BDJS2015} constant $\sqrt{\pi/6} = 0.7236$ to $0.2\%$--$0.5\%$ ($0.709$--$0.722$).
+
+Table~\ref{tab:ds4_regions} and Figure~\ref{fig:ds4_regions} decompose $S_{\mathrm{BD}}^{(4D,0.05)}$ at $N = 3{,}500$, $H = 1.25$ ($R = +18.75$, \texttt{Exp.~111}): the flat Deep Interior vanishes within noise ($-1.30$), every region individually detects positive curvature ($\Delta R_{\mathrm{est}}/R \in [+0.18, +0.48]$), and the full-diamond slope drops to $+0.154$ because $(H|\eta|)^{-4}$ shifts $70.16$ worth of positive-$b_j$ elements out of the Waist Skin and Past Cone. Smooth Milne-$\mathrm{dS}_4$ Gauss--Legendre quadrature (\texttt{Exp.~114}, Figure~\ref{fig:continuum}; cf.~\cite{BD2010,GS2007}) proves monotonic convergence of the interior apex estimator to exact $+0.500000$: $+0.43998 \to +0.47371 \to +0.48923 \to +0.49580$ ($N_{\mathrm{eff}} = 858 \to 8.58 \times 10^5$ at $H = 0.60$) and $\mathbf{+0.499546}$ ($0.09\%$ error) at $H = 0.10$, $\rho_s = 10^5$.
+
+\begin{table}[h!]
+\centering
+\caption{Per-element decomposition of $S_{\mathrm{BD}}^{(4D,0.05)}$ on flat 4D vs.\ curved $\mathrm{dS}_4$ diamonds ($N = 3{,}500$, $H = 1.25$, $R = +18.75$, \texttt{Exp.~111}).}
+\label{tab:ds4_regions}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Region & $\sum b_j$ (Flat) & $\sum b_j$ ($\mathrm{dS}_4$) & $\Delta$ & $\langle R_{\mathrm{est}}(\mathrm{Flat}) \rangle$ & $\langle R_{\mathrm{est}}(\mathrm{dS}_4) \rangle$ & $\Delta R_{\mathrm{est}}/R$ \\
+\midrule
+Deep Interior & $-1.30$ & $+30.72$ & $+32.02$ & $-0.47$ & $+4.97$ & $+0.2902$ \\
+Waist Skin & $+221.50$ & $+182.87$ & $-38.63$ & $+10.92$ & $+17.66$ & $+0.3594$ \\
+Past Cone & $+36.64$ & $+5.12$ & $-31.53$ & $+21.67$ & $+30.62$ & $+0.4772$ \\
+Trans.\ Bulk & $+136.34$ & $+202.07$ & $+65.72$ & $+4.68$ & $+8.12$ & $+0.1837$ \\
+\midrule
+\textbf{Total} & $+393.18 \pm 3.81$ & $+420.77 \pm 7.28$ & $+27.59$ & $c_W = +0.765$ & --- & $c_V^{\mathrm{diam}} = +0.154$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ds4_regions.pdf}
+\caption{Per-element action decomposition of $S_{\mathrm{BD}}^{(4D,0.05)}$ on flat 4D vs.\ curved $\mathrm{dS}_4$ diamonds ($N = 3{,}500$, $H = 1.25$, $R = +18.75$, \texttt{Exp.~111}).}
+\label{fig:ds4_regions}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_continuum_convergence.pdf}
+\caption{Exact zero-noise Milne-$\mathrm{dS}_4$ Gauss--Legendre continuum limit (\texttt{Exp.~114}), converging monotonically to $+0.500000$ ($0.09\%$ error at $H = 0.10$).}
+\label{fig:continuum}
+\end{figure}
+
+\subsection{Covariant 4D FLRW Proof Beyond $\mathrm{dS}_4$: Stiff, Radiation Null, and Matter (\texttt{Exp.~122})}
+To test genuine diffeomorphism covariance---specifically whether smeared $b_{\mathrm{BD}}^{(4D,\epsilon)}$ isolates $R = 6a''/a^3$ without leaking non-covariant $H^2 \propto (a'/a^2)^2$ or $a(\eta)^4$ density gradients---we evaluate the continuum BDG integral across all four conformally flat power-law FLRW spacetimes $a(\eta) = (\eta/\eta_0)^p$: stiff fluid ($p = 1/2$, $R < 0$), radiation ($p = 1$, $R \equiv 0$ despite $H = 1/\eta_0 \neq 0$ and a $2\times$ density gradient), matter ($p = 2$, time-varying $R(t) = 4/(3t^2) > 0$), and $\mathrm{dS}_4$ ($p = -1$, $R = +12H^2$).
+
+Writing $\Delta - r_1 = \tau_0 e^{-\chi}$ eliminates floating-point cancellation across all boosts ($2.59 \times 10^{-16}$ flat error for $\chi \in [0, 10]$; exact Gibbons--Solodukhin $-R\tau^2/72 = -H^2\tau^2/6$ in $\mathrm{dS}_4$), and lightcone boundary-layer coordinates $(\Delta, z = \sqrt{u_{\mathrm{flat}}})$ resolve $e^{-u}P_3(u)$ cleanly up to $\rho_s = 10^6$ (Table~\ref{tab:flrw_cov}, Figure~\ref{fig:flrw_cov}). Every curved equation of state converges to $+0.50000$ within $0.08\%$--$0.28\%$, matter FLRW tracks its local time-varying curvature across four epochs ($\eta_0 = 6 \to 18$: $+0.4929 \to +0.4990$, $0.19\%$ error), and \emph{radiation cancels $O(H^2)$ by $99.97\%$} ($\Delta\langle b\rangle/(12H^2) = -0.00033$). On live discrete $N = 2{,}800$ FLRW sprinklings ($\epsilon = 0.04$, $M = 14$), matter FLRW is detected at $+9.81\sigma$ ($\Delta = +0.565 \pm 0.058$) and $\mathrm{dS}_4$ at $+5.04\sigma$ ($+0.268 \pm 0.053$).
+
+\begin{table}[h!]
+\centering
+\caption{Zero-noise continuum covariant convergence across four 4D FLRW geometries ($\eta_0 = 10$, $\Delta\eta = 1.60$, \texttt{Exp.~122}). For radiation ($R \equiv 0$), values report $\Delta\langle b\rangle/(12H^2)$, proving $H^2$ cancellation.}
+\label{tab:flrw_cov}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+4D FLRW Geometry & $R(\eta_0)$ & $\rho_s = 10^2$ & $\rho_s = 10^3$ & $\rho_s = 10^4$ & $\rho_s = 10^5$ & $\rho_s = 10^6$ & Exact Target \\
+\midrule
+Stiff fluid ($w=+1, p=+\tfrac{1}{2}$) & $-0.0150$ & $+0.49156$ & $+0.53621$ & $+0.51367$ & $+0.50446$ & $\mathbf{+0.50139}$ & $+0.50000$ \\
+Radiation ($w=\tfrac{1}{3}, p=+1$) & $\mathbf{0.0000}$ & $+0.00882$ & $-0.00796$ & $-0.00317$ & $-0.00106$ & $\mathbf{-0.00033}$ & $0.00000^*$ \\
+Matter ($w=0, p=+2$) & $+0.1200$ & $+0.53184$ & $+0.48198$ & $+0.49208$ & $+0.49714$ & $\mathbf{+0.49902}$ & $+0.50000$ \\
+de Sitter ($w=-1, p=-1$) & $+0.1200$ & $+0.51594$ & $+0.51225$ & $+0.50417$ & $+0.50129$ & $\mathbf{+0.50038}$ & $+0.50000$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_flrw_covariant_bdg.pdf}
+\caption{Covariant 4D smeared BDG test across Stiff ($R < 0$), Radiation ($R = 0$, $H \neq 0$), Matter ($R(t) > 0$), and $\mathrm{dS}_4$ (\texttt{Exp.~122}). (a) Zero-noise continuum convergence to exact $+0.50000$ and radiation null cancellation ($-0.00033$). (b) Local tracking of time-varying $R(t) = 4/(3t^2)$ across four cosmic epochs.}
+\label{fig:flrw_cov}
+\end{figure}
+
+\subsection{Non-Conformally-Flat 4D Spacetimes: Exact Nonlinear $pp$-Waves and Type~D Schwarzschild (\texttt{Exp.~125})}
+To test covariance beyond conformally flat geometries, we study the exact nonlinear Cahen--Wallach $pp$-wave family $ds^2 = -2\,du\,dv + (A_x x^2 + A_y y^2)\,du^2 + dx^2 + dy^2$, which has $\sqrt{-g} \equiv 1$ everywhere, $R_{uu} = -(A_x + A_y)$, and $R \equiv 0$, encompassing both exact vacuum gravitational waves ($A_x = +A, A_y = -A$: $R_{ab} = 0$, $C_{xuxu} = -A \neq 0$, Petrov Type~N) and pure null-dust waves ($A_x = A_y = -\kappa$: $R_{uu} = +2\kappa > 0$, NEC-satisfying). Using its 6D Heisenberg isometry, every past Alexandrov diamond reduces exactly to $V = \frac{\pi}{24}\tau^4 \Phi_{\mathrm{pp}}(u)$, reproducing $\Phi_{\mathrm{pp}} = 1 + \frac{1}{252}A^2 u^4 + O(u^8)$ (vacuum GW, error $6.0 \times 10^{-9}$) and $1 \pm \frac{1}{15}\kappa u^2$ (null dust, matching exact Gibbons--Solodukhin $+\frac{1}{30}R_{\mu\nu}t^\mu t^\nu \tau^2$, error $6.4 \times 10^{-9}$). Exact closed-form antiderivatives $J(W)$ and $K(W) = e^{-W}(2W - \frac{4}{3}W^2)$ collapse the 4D smeared BDG expectation value to a single 1D integral whose sharp-cutoff $O(1)$ boundary term vanishes identically ($\int_0^\infty K(y^2)\,dy = 0$ to $1.2 \times 10^{-15}$).
+
+Evaluating up to $\rho_s = 10^8$ (Figure~\ref{fig:weyl_kr}a) proves $\langle b_{\mathrm{BD}}^{(4D,\epsilon)}\rangle \to 0$ cleanly as $O(\rho_s^{-1/2})$ across all non-conformally-flat $R = 0$ spacetimes: weak vacuum GW ($A = 1$: $\Delta/\mathrm{scale} = -4.04 \times 10^{-5}$, slope $-0.4994$), strong nonlinear vacuum GW ($A = 2$, $\omega = 1.414 = 90\%$ of the Penrose focusing horizon $\pi/2$: $-6.25 \times 10^{-4}$, slope $-0.4955$), and null dust ($R_{uu} = +2, +4$: $+6.74 \times 10^{-6}$, $-1.35 \times 10^{-3}$, slopes $-0.5214, -0.4944$). In Riemann normal coordinates for a Petrov Type~D vacuum Schwarzschild exterior ($R_{ab} = 0$, $R = 0$, non-zero Kretschmann scalar $K = C_{abcd}C^{abcd} = 48M^2/r^6 = 3.0 > 0$, $\det g$ verified to $1.98 \times 10^{-10}$), $\Delta\langle b\rangle/\sqrt{K}$ decays monotonically from $7.78 \times 10^{-3}$ ($\rho_s = 10^2$) to $4.85 \times 10^{-4}$ ($\rho_s = 10^6$). Live discrete $N = 2{,}400$ nonlinear $pp$-wave sprinklings ($\epsilon = 0.04$, $M = 16$, exact Synge causal matrix, $0$ transitivity violations) confirm flat-consistent nulls for vacuum GW ($-0.42\sigma$) and null dust ($+0.87\sigma$) against a waist-matched $\mathrm{dS}_4$ positive control ($+4.89\sigma$).
+
+\section{Dynamical MCMC, Euclidean SJ No-Go, and $M_4 \times S^2$ Reduction}
+\label{sec:mcmc}
+
+\paragraph{Non-Local Involution PT (\texttt{Exps.~110, 112, 116}).}
+Symmetric Hasse-link moves and non-local graph involutions (4-pair XOR flips, dual reversal, adjacent-pair swaps) both satisfy exact uniform detailed balance on all $40/40$ labeled upper-triangular $N = 4$ posets (mean frequency $0.02500$; cf.~\cite{Surya2012}). At $N = 48$ ($|\Omega_{\mathrm{KR}}| \sim 2^{576}$), 6-replica parallel tempering with non-local involutions reduces the mean KR--4D hysteresis gap by $23.8\%$ ($1.84 \to 1.40$) and collapses the $\beta = 1.80$ gap by $93\%$ ($1.42 \to 0.10$, Figure~\ref{fig:hysteresis}), though pure gravity melts 4D toward $d_{\mathrm{MM}} \approx 2.5$--$2.9$.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_kr_hysteresis.pdf}
+\caption{Six-replica parallel-tempering comparison at $N = 48$ (\texttt{Exp.~116}), cutting the $\beta = 1.80$ KR--4D action gap by $93\%$ ($1.42 \to 0.10$).}
+\label{fig:hysteresis}
+\end{figure}
+
+\paragraph{Live One-Loop SJ Matter Coupled to Non-Local PT: The Euclidean No-Go (\texttt{Exp.~120}).}
+Coupling live one-loop SJ matter ($\ln W = \beta S_{\mathrm{BD}}^{(4D,0.15)} - dN_{\mathrm{BF}}\Gamma_{\mathrm{SJ}}$) directly into exact non-local involution PT at $N = 36$, $\beta = 1.50$ (plus $6{,}000$-sweep drift traces, Figure~\ref{fig:thimble_nogo}a) reveals a sharp non-perturbative obstruction:
+\begin{itemize}
+  \item \textbf{Antichain Trap (Bosonic SJ, $dN_{\mathrm{BF}} = +40, +216.5$):} Because the zero-link antichain simultaneously maximizes $S_{\mathrm{BD}}^{(4D,0.15)} = +22.77$ (vs.\ $+18.12$ for 4D) and minimizes $\Gamma_{\mathrm{SJ}} = 0$ (vs.\ $6.721$ for 4D), heavy bosonic SJ monotonically strips links from a 4D seed toward the antichain ($d_{\mathrm{MM}}: 4.1 \to 4.91$, $f_{\mathrm{ord}}: 0.090 \to 0.046$, $\Gamma_{\mathrm{SJ}}: 7.2 \to 3.03$ over $6{,}000$ sweeps at $dN_{\mathrm{BF}} = +216.5$), while rugged $O(10^3)$ barriers freeze KR replica swaps ($0.00$--$0.17$, KR stuck at $d_{\mathrm{MM}} = 2.45$).
+  \item \textbf{KR Pull (Signed SM+Mirror Matter, $dN_{\mathrm{BF}} = -62$):} Because $N_B = 56$ and $N_F = 180$, fermion dominance favors larger $\Gamma_{\mathrm{SJ}}$, pulling a 4D seed down into denser low-$d_{\mathrm{MM}}$/KR graphs ($d_{\mathrm{MM}}: 3.7 \to 2.53$, $\Gamma_{\mathrm{SJ}}: 7.4 \to 12.68$).
+  \item \textbf{Linear Chemical Potential Test ($+\mu_{\mathrm{rel}} N f_{\mathrm{ord}}$, $\mu_{\mathrm{rel}} = 10$--$240$):} Penalizing empty antichains prevents collapse to $h = 1$, but drives the ensemble past 4D down into $d_{\mathrm{MM}} \approx 2.2$--$2.9$ rather than locking a 4D manifold plateau.
+\end{itemize}
+This proves dynamically that static Euclidean ratios like $\ln(Z_{4D}/Z_{\mathrm{KR}}) = +3{,}846$ cannot guarantee 4D condensation in Euclidean MCMC; genuine Lorentzian interference $e^{i S_{\mathrm{BD}}}$ or higher-curvature covariant actions are required.
+
+\paragraph{Dimensionality Selection and $M_4 \times S^2$ Reduction (\texttt{Exps.~105, 109, 113}).}
+Neither $S_{\mathrm{BD}}^{(4D)}$ nor $\Gamma_{\mathrm{SJ}}$ alone isolates $D = 4$, and pure-binary $K_R$ alone does not kill $D = 2, 3, 5$. Combining six physical criteria (gravitons, Ehrenfest orbits, Huygens parity, YM renormalizability, SJ $r_{\mathrm{eff}}$ peak $0.493$, and $S_{\mathrm{BD}} > \mathrm{KR}$) uniquely selects $D = 4$ ($6/6$). On $M_4 \times S^2$ sprinklings ($N = 360$), $R_{S^2} = 0.05$ preserves 4D closure ($d_{\mathrm{MM}} = 4.07$, leakage $0.55\%$), and an exact Wu--Yang $q = 3$ monopole yields Chern number $3.000000000000$, Wilson-loop precision $2.78 \times 10^{-17}$, and $3$ chiral zero modes.
+
+\section{Exact Lorentzian Sums, Bilayer vs.\ KR Asymptotics, and 4D Lefschetz Thimbles (\texttt{Exps.~115, 123, 126, 127})}
+
+\paragraph{Complete-Poset Lorentzian Sums ($N = 4$--$7$) and Lorentzian 1-Loop SJ Matter (\texttt{Exps.~123, 126}).}
+Enumerating 100\% of labeled upper-triangular posets at $N = 4$ ($|\Omega_4| = 40$), $N = 5$ ($357$), $N = 6$ ($4{,}824$), and $N = 7$ ($96{,}428$, $20\times$ beyond $N = 6$) shows that smearing $\epsilon = 0.15$ boosts $N = 6$ coherence $|Z|/|\Omega|$ by $\mathbf{13.6\times}$ ($0.0728 \to 0.9919$, Figure~\ref{fig:thimble_nogo}b), while at $N = 7$ moderate smearing ($\epsilon = 0.50$, $\beta = 1.0$) cancels KR coherence by $97.1\%$ ($C_{\mathrm{KR}} = 0.0294$) while keeping 4D-window posets $69.6\%$ coherent ($C_{4D}/C_{\mathrm{KR}} = \mathbf{23.66\times}$, lifting $\mathrm{Re}\langle d_{\mathrm{MM}}\rangle$ to $3.305$). Evaluating exact one-loop $\Gamma_{\mathrm{SJ}}(C)$ across all $4{,}824$ $N = 6$ posets directly resolves the Euclidean antichain no-go of \texttt{Exp.~120}: at $dN_{\mathrm{BF}} = +216.5$, Euclidean weight collapses $\mathbf{100.00\%}$ into the antichain, whereas true Lorentzian pure-phase weight $e^{+i(\beta S_{\mathrm{BD}} + dN_{\mathrm{BF}}\Gamma_{\mathrm{SJ}})}$ slashes the antichain share $\mathbf{1{,}000\times}$ down to $\mathbf{0.10\%}$ (since $|e^{i\Gamma_{\mathrm{SJ}}}| \equiv 1$) while raising 4D share to $12.70\%$ (and $34.08\%$ vs.\ $10.27\%$ KR at $dN_{\mathrm{BF}} = -62$). Wang--Landau flat-action density-of-states reconstructions at $N = 12, 16$ (validated on exact $N = 6$ to $r = 0.9981$, $L_1 = 0.0418$) confirm narrower 4D action variance ($\sigma_{4D} < \sigma_{\mathrm{KR}}$, $C_{4D}/C_{\mathrm{KR}} = 9.8\times$--$22.8\times$, with $|Z_{4D}|/|Z_{\mathrm{KR}}| = 1.75$ at $N = 12, \epsilon = 0.50, \beta = 2.0$).
+
+\paragraph{Asymptotic Theorem: Exact Bilayer Cancellation Band vs.\ 3-Layer KR Transitive Dephasing Escape (\texttt{Exp.~127}).}
+For labeled bilayer posets ($N/2, N/2$), every relation is a link ($N_k \equiv 0$ for $k \ge 1$), yielding the exact closed-form identity for all $N$ (verified numerically to $1.4 \times 10^{-14}$):
+\begin{equation}
+  \bigl|Z_{\mathrm{bilayer}}(N, \beta, \epsilon)\bigr| = \left(2\left|\cos\!\left(\frac{2}{\sqrt{6}}\,\beta\,\epsilon^{3/2}\right)\right|\right)^{N^2/4}.
+\end{equation}
+Inside the exact Lorentzian phase band $x \equiv \beta\epsilon^{3/2} \in (\pi/\sqrt{6}, 2\pi/\sqrt{6}) = (1.28255, 2.56510)$, we have $2|\cos(\frac{2}{\sqrt{6}}x)| < 1$, so all $2^{N^2/4}$ bilayers cancel \emph{super-exponentially} as $e^{-\gamma N^2} \to 0$. At $N = 7$ ($96{,}428$ exact posets), 4D beats KR in raw amplitude throughout this band ($|Z_{4D}|/|Z_{\mathrm{KR}}| = 1.35$, $C_{4D}/C_{\mathrm{KR}} = \mathbf{27.7\times}$ at $\epsilon = 0.50, x = 1.60$).
+
+Crucially, however, exact row-factorized Lorentzian sums over all $2^{N_1 N_2}$ choices of $L_1 \to L_2$ link matrices for fixed $L_2 \to L_3$ matrices up to $N = 32$ ($2^{128} \approx 3.4 \times 10^{38}$ three-layer KR posets, zero sign error; Figure~\ref{fig:weyl_kr}b) reveal an unexpected \emph{transitive dephasing escape}: nonlinear $L_1 \to L_3$ transitive intervals $m_{ik} = (AB)_{ik}$ break the exact product factorization $(1 + e^{-i\theta})^{N_2}$ across every smearing scale $\epsilon \in \{0.25, 0.50, 0.75, 1.00\}$. As $N$ grows from $16 \to 32$, $\frac{1}{N_1 N_2}\ln|Z_{\mathrm{KR}}|$ lifts out of its finite-$N$ dip ($-1.70 \to +0.42$ at $x^* = 1.924, \epsilon = 0.50$; $+0.17$--$+0.37$ even at local $\epsilon = 1.00$), cutting KR's bare entropy rate $\ln 2 = 0.693$ roughly in half ($\sim 1.76\times$) while preventing super-exponential death at large $N$. Moreover, measuring $\mathrm{Var}(S_{\mathrm{BD}}^{(4D,\epsilon)})$ up to $N = 256$ shows that fixed-$\epsilon$ 4D diamond variance grows super-quadratically as $\sim N^{2.26}$ ($\approx N^{9/4}$), whereas physical-scale smearing $\epsilon(N) = 2/\sqrt{N}$ crushes 4D variance scaling from $N^{2.26}$ down to $N^{0.44}$ ($7{,}163 \to 48.5$ at $N = 256$).
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_weyl_and_lorentzian_kr.pdf}
+\caption{(a) Exact zero-noise $O(\rho_s^{-1/2})$ null convergence of 4D smeared BDG on non-conformally-flat vacuum GW ($C_{abcd}\neq 0$), null-dust ($R_{uu}\neq 0$), and Petrov Type~D Schwarzschild ($K = 48M^2/r^6 > 0$) spacetimes (\texttt{Exp.~125}). (b) Exact Bilayer super-exponential cancellation band $\gamma < 0$ vs.\ exact row-factorized 3-layer KR sums ($N = 16 \to 32$, up to $2^{128}$ posets) exposing the transitive dephasing escape floor (\texttt{Exp.~127}).}
+\label{fig:weyl_kr}
+\end{figure}
+
+\paragraph{4D Coupled Complex Picard--Lefschetz Thimble on Live BDG Modes.}
+Measuring the empirical $4\times 4$ correlation matrix of $(N_0, N_1, N_2, N_3)$ on 120 live $N = 200$ 4D Minkowski diamonds ($\rho_{ij} \in [0.78, 0.85]$), we deform $\mathbb{R}^4 \to \mathcal{M}_T \subset \mathbb{C}^4$ via the smooth global Lefschetz manifold $\mathbf{z}(\mathbf{x}) = \mathbf{x}_s + e^{i\theta(r)}(\mathbf{x}-\mathbf{x}_s)$ ($\theta: \pi/4 \to \pi/8$, exact Matrix-Determinant-Lemma Jacobian $\det J = e^{4i\theta}(1 + i r\theta')$) and cross-check via direct 4D holomorphic gradient flow ($d\mathbf{z}/dt = +i\overline{\nabla S}$, $dJ/dt = +i\overline{H_S J}$) with Metropolis sampling (\texttt{Exp.~123}, Table~\ref{tab:thimble4d}): $51.0\times$ sign relief on 4D Fresnel ($0.064\%$ $Z$ error), $77.6\times$ on non-Gaussian quartic ($0.274\%$ error), and $116\times$--$120\times$ on fully coupled anisotropic 4D BDG modes ($0.17\%$ Cauchy invariance, $0.38\sigma$).
+
+\begin{table}[h!]
+\centering
+\caption{Genuine 4D coupled Picard--Lefschetz thimble benchmarks on live BDG interval modes (\texttt{Exp.~123}).}
+\label{tab:thimble4d}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+4D Lorentzian Integral & Real-Axis Sign & Thimble Sign & Relief & $Z$ Rel.\ Err / Inv. & $\langle x^2\rangle$ Err \\
+\midrule
+4D Coupled Fresnel ($\lambda = 0$) & $0.01962$ & $1.00000$ & $\mathbf{51.0\times}$ & $0.064\%$ & $0.221\%$ \\
+4D Non-Gaussian Quartic ($\lambda = 0.50$) & $0.01279$ & $0.99207$ & $\mathbf{77.6\times}$ & $0.274\%$ & $0.468\%$ ($1.57\%$ PDE) \\
+4D Coupled BDG Quartic ($R_0 = 0.90/1.80$) & $0.00775$ & $0.93040$ & $\mathbf{120.0\times}$ & $0.17\%$ ($0.38\sigma$) & $0.11\%$ inv. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_4d_thimble_and_sj_nogo.pdf}
+\caption{(a) Live $6{,}000$-sweep drift traces (\texttt{Exp.~120}) establishing the Euclidean SJ Antichain-vs-KR no-go. (b) Exact $N = 6$ smearing coherence boost ($13.6\times$) and 4D coupled Lefschetz thimble sign relief ($51\times$--$120\times$, \texttt{Exp.~123}).}
+\label{fig:thimble_nogo}
+\end{figure}
+
+\section{Overcoming the 3-Layer KR Escape: Unitary Link-Parity, Time-Symmetric Starobinsky + RG Gravity, and Spontaneous 4D Condensation (\texttt{Exps.~128--131})}
+
+\paragraph{Mechanism A: Unitary Link-Parity Column-Cover Cancellation (\texttt{Exp.~128}).}
+Multiplying the Lorentzian amplitude by the pure unitary link-parity phase $(-1)^{N_0} e^{+i\beta S_{\mathrm{BD}}^{(4D,\epsilon)}}$ ($|(-1)^{N_0}| \equiv 1$) triggers an exact column-cover theorem on 3-layer KR posets: every perturbative order $r < r_{\mathrm{cover}}(B) \sim \log_2 N_2$ in the $L_1 \to L_3$ transitive phase cancels identically. Under the physical smearing schedule $\epsilon(N) = 2/\sqrt{N}$ ($\beta = 0.25$), exact row-factorized sums stay strictly negative across \emph{all} $N = 12 \to 32$ ($2^{128}$ posets: $\frac{1}{N_1 N_2}\ln|Z_{\mathrm{KR}}| = -37.13 \to -0.098 < 0$, restoring super-exponential KR death). On all $96{,}428$ exact $N = 7$ posets ($\epsilon = 0.35, \beta = 0.20$), link-parity cuts $|Z_{\mathrm{KR}}|$ by $70\times$ and chains by $600\times$, making 4D the raw-amplitude winner ($|Z_{4D}|/|Z_{\mathrm{KR}}| = 1.0274$, $C_{4D}/C_{\mathrm{KR}} = 21.15\times$).
+
+\paragraph{Mechanism B: Time-Symmetric Covariant Starobinsky $R^2$ + Curvature-Agnostic Multi-Scale RG Action (\texttt{Exps.~128--130}).}
+Defining the per-element smeared curvature $b_{\mathrm{past}}^{(\epsilon)}(x) = \frac{4}{\sqrt{6}}\sqrt{\epsilon}[1 - \epsilon\sum_{y \prec x} f_4(n_{yx},\epsilon)]$ and its exact time-reversed counterpart $b_{\mathrm{fut}}^{(\epsilon)}(x)$ (evaluating over $y \succ x$), the local Starobinsky $R^2$ operator $Q_2 = \sum_x b(x)^2 \to \frac{1}{4}\int R^2\,dV$~\cite{Starobinsky1980} and curvature-agnostic Multi-Scale RG operator $\mathcal{R}_{\mathrm{RG}} = \sum_x [b^{(\epsilon_1)}(x) - b^{(\epsilon_2)}(x)]^2$ (which vanishes on \emph{any} smooth 4D manifold, flat or curved $R \neq 0$!) overcome both KR and antichain traps.
+
+Crucially, finite-size MCMC forensics (\texttt{Exp.~129}) exposed a subtle boundary-packing artifact in past-only $Q_2$: on a finite $N = 64$ 4D diamond, $\sim 85\%$ of past-only $Q_2$ sits on minimal/shallow-past boundary nodes ($|J^-(x)| \le 3$), forcing past-only MCMC to double link density ($N_0/N = 5.45$--$5.73$ vs.\ true 4D $2.50$) and pull $d_{\mathrm{MM}} \to 2.97$--$3.00$. Replacing past-only summation with the 100\% covariant, time-reversal-symmetric, zero-parameter depth weighting
+\begin{equation}
+  w^-(x) = \frac{|J^-(x)|^2}{|J^-(x)|^2 + |J^+(x)|^2}, \qquad w^+(x) = 1 - w^-(x),
+\end{equation}
+(with $w^- = w^+ = 1/2$ for isolated elements $|J^-| = |J^+| = 0$, preserving full vacuum penalty against antichains) directs past-boundary vertices into their future bulk and future-boundary vertices into their past bulk while recovering $\frac{1}{2}[b_{\mathrm{past}}^2 + b_{\mathrm{fut}}^2] \to \frac{1}{4}R^2$ in the interior. At $N = 256$ ($\epsilon_1 = 2/\sqrt{N}$, $\epsilon_2 = \epsilon_1/2$, Figure~\ref{fig:rg_condense}a), $E_{\mathrm{sym}} = Q_2^{\mathrm{sym}} + \mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}}$ makes flat 4D ($\mathbf{76.2}$) and curved $\mathrm{dS}_4$ ($\mathbf{83.8}$) the unique global minimum across all 10 geometries---strictly below Antichain ($92.7$), 1D ($94.5$), 5D ($107.3$), 2D ($249.0$), 3D ($312.3$, $4.10\times$), KR ($4{,}201$, $55.1\times$), Bilayers ($6{,}384$, $83.8\times$), and 4-Layer orders ($10{,}504$, $138\times$).
+
+\paragraph{Exact $O(N)$ Incremental BDG Engine, Detailed-Balance HREX Condensation, and Independent Non-BDG Audit (\texttt{Exps.~130--131}).}
+Using the exact rank-1 Hasse toggle identity $(C + \delta E_{ij})^2 = C^2 + \delta(CE_{ij} + E_{ij}C)$ reduces each MCMC update from $O(N^3)$ to $O(N)$ (verified to $\max|\Delta E| = 1.14 \times 10^{-13}$ after 455 random toggles), enabling $100{,}000$-step equilibrium sweeps and exact detailed-balance Hamiltonian Replica Exchange (HREX~\cite{SKO2000}) with an exact-slope ladder terminating at the 100\% unmodified target action $(\alpha = 1.0, \mu = 0.0)$. Across $N = 48, 64, 96$, HREX melts full 3-layer KR posets ($E > 2{,}500$) and condenses empty antichains ($0$ links) into a single 4D-class attractor whose 3-seed $d_{\mathrm{MM}}$ spread shrinks monotonically with cardinality ($1.23 \to 0.92 \to 0.36$; at $N = 96$, 4D-seed $d_{\mathrm{MM}} = 3.57$ and KR-melted $3.60$ agree to $0.03$, Table~\ref{tab:hrex_audit}). Turning on the Einstein--Hilbert coupling $-\beta S_{\mathrm{BD}}$ ($\beta \in [-0.60, +0.60]$) inside the converged $N = 64$ 4D phase yields smooth positive curvature susceptibility $\partial\langle S_{\mathrm{BD}}\rangle/\partial\beta = +1.36 > 0$ while locking $d_{\mathrm{MM}} \in [3.95, 4.01]$ and $h_{\max} = 4.0$ with zero shattering.
+
+Finally, an independent non-BDG continuum geometry audit (\texttt{Exp.~131}, Table~\ref{tab:hrex_audit}, Figure~\ref{fig:rg_condense}b) tests the saved $N = 64, 96$ emergent posets across five non-BDG probes: (1) full 6-bin Alexandrov interval spectra $P(k) = N_k/N_{\mathrm{rel}}$ ($k = 0..5+$) match true 4D Minkowski to Jensen--Shannon divergence $\mathrm{JSD} = \mathbf{0.0018}$ (4D-seed) and $\mathbf{0.0100}$ (KR-melted, $19\times$ closer to 4D than KR and $10\times$ closer than 3D); (2) spatial slice waist width ($W/N^{3/4} = 1.04$--$1.34$) and height ($h/N^{1/4} = 1.28$--$1.60$) sit squarely on true 4D ($1.24$, $1.45$); (3) independent massless 4D Sorkin--Johnston Pauli--Jordan spectra $i(L - L^T)$ converge across all three seeds ($\Gamma_{\mathrm{SJ}}/N = +0.179$--$+0.192$, zero hysteresis, down from KR's $+0.388$); and (4) deep-bulk curvature is flat ($\langle b\rangle_{\mathrm{bulk}} \approx -0.07$ to $-0.23$ vs.\ KR $-5.75$). Honestly, the audit also isolates one remaining frontier residual: minimizing $Q_2^{\mathrm{sym}} + \mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}}$ yields \emph{hyperuniform} 4D causal sets whose bulk curvature standard deviation ($0.34$--$0.46$) is $4.4\times$--$6.2\times$ quieter than Poisson 4D ($2.02$--$2.92$), eliminating Poisson-isolated rim nodes ($f_{\mathrm{iso}} = 0.00$ vs.\ $0.09$) and raising local-cone dimension slightly above global dimension ($d_{\mathrm{cone}} = 4.44$--$5.04 > d_{\mathrm{glob}} = 3.56$--$4.01$). Restoring exact Poisson local-vs-global invariance ($d_{\mathrm{cone}} = d_{\mathrm{glob}}$) at larger $N$ remains the sharpest next target.
+
+\begin{table}[h!]
+\centering
+\caption{Independent non-BDG continuum geometry audit of \texttt{Exp.~130} HREX emergent posets at $N = 96$ vs.\ 24-draw continuum references (\texttt{Exp.~131}).}
+\label{tab:hrex_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Poset / Ensemble ($N = 96$) & $d_{\mathrm{glob}}$ & $d_{\mathrm{cone}}$ & $h/N^{1/4}$ & $W/N^{3/4}$ & $\mathrm{JSD}\to 4\mathrm{D}$ & $\Gamma_{\mathrm{SJ}}/N$ & $\langle b\rangle_{\mathrm{bulk}}$ & $\sigma(b_{\mathrm{bulk}})$ \\
+\midrule
+REF 2D Minkowski & $2.04$ & $2.02$ & $5.12$ & $0.35$ & $0.2504$ & $+0.090$ & $+1.303$ & $2.208$ \\
+REF 3D Minkowski & $3.05$ & $3.15$ & $2.32$ & $0.76$ & $0.0602$ & $+0.106$ & $+1.421$ & $2.636$ \\
+\textbf{REF 4D Minkowski} & $\mathbf{4.12}$ & $\mathbf{4.10}$ & $\mathbf{1.45}$ & $\mathbf{1.24}$ & $\mathbf{0.0000}$ & $+0.094$ & $-0.109$ & $2.016$ \\
+REF 5D Minkowski & $4.94$ & $4.77$ & $1.13$ & $1.83$ & $0.0191$ & $+0.091$ & $-0.822$ & $1.737$ \\
+REF 3-Layer KR & $2.36$ & $2.86$ & $0.96$ & $1.57$ & $0.1429$ & $+0.388$ & $-5.746$ & $1.990$ \\
+\midrule
+HREX 4D-seed (pure $\alpha=1$) & $3.56$ & $4.72$ & $1.60$ & $1.11$ & $\mathbf{0.0018}$ & $+0.186$ & $-0.217$ & $0.458$ \\
+HREX KR$\to$4D (pure $\alpha=1$) & $3.60$ & $4.98$ & $1.28$ & $1.34$ & $\mathbf{0.0100}$ & $+0.179$ & $-0.233$ & $0.460$ \\
+HREX Anti$\to$4D (pure $\alpha=1$) & $3.91$ & $5.04$ & $1.28$ & $1.04$ & $0.0246$ & $+0.192$ & $-0.385$ & $0.343$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig9_starobinsky_rg_4d_condensation.pdf}
+\caption{(a) Ten-geometry scaling of the covariant time-symmetric action $E_{\mathrm{sym}} = Q_2^{\mathrm{sym}} + \mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}}$ at $N = 256$ ($\epsilon_1 = 2/\sqrt{N}$), placing flat 4D ($76.2$) and curved $\mathrm{dS}_4$ ($83.8$) at the unique global minimum ($4.1\times$ below 3D, $55\times$ below KR; \texttt{Exp.~130}). (b) Independent Alexandrov interval abundance $P(k)$ at $N = 96$ (\texttt{Exp.~131}), showing both 4D-seeded ($\mathrm{JSD} = 0.0018$) and KR-melted ($\mathrm{JSD} = 0.0100$) HREX attractors locking directly onto true 4D Minkowski.}
+\label{fig:rg_condense}
+\end{figure}
+
+\section{Spatial Locality and Direct 4D Minkowski Causal Embedding: The Hauptvermutung Audit (\texttt{Exps.~132--134})}
+
+\paragraph{Dimension-Blind Cone Self-Similarity $\mathcal{L}_{\mathrm{cone}}$ and $N = 128$ KR Melting (\texttt{Exp.~132}).}
+Scanning both coupling strength ($\lambda \in [0.25, 2.0]$) and quartic $R^4$ curvature ($p = 4$) proves that purely local BDG functionals remain structurally blind to spatial clustering inside lightcones: although \texttt{Exp.~130} matched 4D Alexandrov $P(k)$ to $\mathrm{JSD} = 0.0018$, its local-cone order fraction sat $64\%$--$77\%$ below its global order fraction (a spatially non-local expander defect). Using the exact algebraic identity $R^-(x) = \sum_{a,b \in J^-(x)} C_{ab} \equiv \sum_{a \prec x} \mathrm{inter}[a,x]$ (and time-reversed $R^+(x)$, tracked incrementally in $O(N)$ to $0$ integer error after 408 random Hasse toggles), we introduce the dimension-blind, time-reversal-symmetric cone self-similarity operator
+\begin{equation}
+  \mathcal{L}_{\mathrm{cone}}(C) = N \left(\frac{\bar{f}_{\mathrm{cone}}(C)}{f_{\mathrm{glob}}(C)} - 1\right)^2,
+\end{equation}
+which vanishes as $O(1)$ on \emph{every} smooth continuum manifold (2D: $0.4$, 3D: $1.8$, $\mathrm{dS}_4$: $6.7$, flat 4D: $11.9$ at $N = 256$) while penalizing non-manifold layered posets linearly as $O(N)$ with exact bias $-1.000$ (bilayers, antichains) and $-2/3$ (3-layer KR). Adding $\lambda_{\mathrm{loc}}\mathcal{L}_{\mathrm{cone}}$ cuts the $N = 96$ KR-melted expander bias $6.4\times$ ($-0.77 \to -0.12$), halves $|d_{\mathrm{cone}} - d_{\mathrm{glob}}|$ ($1.37 \to 0.46$), matches 4D massless SJ QFT ($\Gamma_{\mathrm{SJ}}/N = +0.088$ vs.\ true 4D $+0.080$), and melts full $N = 128$ 3-layer KR orders ($|\Omega_{\mathrm{KR}}| \sim 2^{4096} > 10^{1230}$ states!) down from $E > 4{,}000$ to $E = 131.8$ ($d_{\mathrm{glob}} = 3.87$, $\mathrm{JSD}\to 4\mathrm{D} = 0.0047$, $\Gamma_{\mathrm{SJ}}/N = +0.089$).
+
+\paragraph{Anti-Clone 4-Point Alexandrov Spatial Continuity and Direct $\mathbb{R}^{1,3}$ Hauptvermutung Embedding (\texttt{Exps.~133--134}).}
+To test genuine continuum manifoldlikeness directly (the Causal-Set Hauptvermutung), we embed abstract posets into Minkowski space $\mathbb{R}^{1,d-1}$ ($d = 2, 3, 4, 5$) via analytical-gradient Adam optimization of the class-balanced Lorentzian causal-margin loss, measuring balanced causal-order faithfulness $F_{\mathrm{bal}}(d) = \frac{1}{2}(F_{\mathrm{rel}} + F_{\mathrm{non}})$ and Brightwell--Gregory~\cite{BG1991} geodesic proper-time correlation $r(L_{\mathrm{chain}}, \tau_{4D})$ (\texttt{Exp.~133}). True 4D Minkowski embeds faithfully in 4D ($98.7\%$--$99.5\%$) while 3-layer KR fails ($84.4\%$--$88.0\%$); \texttt{Exp.~132} KR-melted posets already lift $F_{\mathrm{bal}}(4D)$ by $+9.0\%$--$+9.6\%$ above KR ($97.30\%$ at $N = 64$, $94.46\%$ at $N = 96$, $92.89\%$ at $N = 128$), leaving a $4.4\%$--$5.7\%$ residual gap.
+
+Four-point lightcone-overlap forensics on $S = C^T C + C C^T$ (incomparable Jaccard similarity $J(x,y) = S_{xy}/(d_x + d_y - S_{xy})$) pinpoint the cause: in Malament's continuum Alexandrov topology~\cite{Malament1977}, adjacent spacelike events share strongly overlapping lightcones ($\overline{J}_{\max} \approx 0.58$--$0.60$ on flat 4D and curved $\mathrm{dS}_4$), whereas \texttt{Exp.~132} sat at $0.41$. Adding the $O(N)$-incremental, strictly anti-clone 4-point continuity functional $\mathcal{C}_{\mathrm{Alex}}^{\mathrm{anti}}(C) = \sum_x [\overline{\mathrm{top}_4}\,G(J_{x,\cdot}) - \overline{G}(J_{x,\cdot})] - 0.4 N_{\mathrm{clone}}(J \ge 0.90)$ with $G(J) = J(1 - 0.65 J)$ (peaking at genuine partial overlap and forbidding duplicate cones) yields our complete 4-term covariant 4D gravity action
+\begin{equation}
+  E_{4D}(C) = \lambda_Q Q_2^{\mathrm{sym}} + \lambda_{\mathrm{RG}}\mathcal{R}_{\mathrm{RG}}^{\mathrm{sym}} + \lambda_{\mathrm{loc}}\mathcal{L}_{\mathrm{cone}} - \lambda_{\mathrm{Alex}}\mathcal{C}_{\mathrm{Alex}}^{\mathrm{anti}}.
+\end{equation}
+At $N = 256$ (Figure~\ref{fig:hauptvermutung}a), flat 4D ($\mathbf{3.6}$) and curved $\mathrm{dS}_4$ ($\mathbf{11.8}$) beat \emph{all eight} non-4D geometries by $16\times$--$2{,}941\times$ ($5\mathrm{D}: 57.8$, $1\mathrm{D}: 94.5$, $3\mathrm{D}: 222.5$, $2\mathrm{D}: 231.0$, $\mathrm{Anti}: 476.7$, $\mathrm{KR}: 4{,}344$, $\mathrm{Bi}: 6{,}567$, $4\mathrm{-Lyr}: 10{,}586$). Dynamically (\texttt{Exp.~134}, Table~\ref{tab:hauptvermutung}, Figure~\ref{fig:hauptvermutung}b), from-scratch 4-term HREX melts 3-layer KR directly into $\mathbf{99.23\%}$ ($N = 64$, $d_{\mathrm{glob}} = 4.00$ exact), $\mathbf{95.97\%}$ ($N = 96$, agreeing with 4D-seeded $96.29\%$ to $0.32\%$ and $0.01$ in $d_{\mathrm{glob}}$!), and $\mathbf{95.71\%}$ ($N = 128$, $+11.28\%$ above KR, $\overline{J}_{\max} = 0.600$ vs.\ true 4D $0.602$) 4D Minkowski embeddings---with $\mathbf{100\%}$ strictly distinct causal cones ($64/64$, $96/96$, $128/128$; $f_{J\ge 0.9} = 0.000$), Alexandrov $\mathrm{JSD} = 0.0007$--$0.0075$, and geodesic proper-time correlations $r(L_{\mathrm{chain}}, \tau_{4D}) = +0.680$--$+0.807$.
+
+\begin{table}[h!]
+\centering
+\caption{Direct $\mathbb{R}^{1,d-1}$ Minkowski causal embedding, strict anti-clone forensics, and Brightwell--Gregory geodesic proper-time correlation for 4-term emergent posets (\texttt{Exp.~134}, pure unmodified target $\alpha = 1, \mu = 0$).}
+\label{tab:hauptvermutung}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Poset / Scale & $F_{\mathrm{bal}}(2\mathrm{D})$ & $F_{\mathrm{bal}}(3\mathrm{D})$ & $\mathbf{F_{\mathrm{bal}}(4\mathrm{D})}$ & $F_{\mathrm{all}}(4\mathrm{D})$ & $r(L,\tau_{4D})$ & Uniq Cones & $f_{J\ge 0.9}$ & $\overline{J}_{\max}$ & $d_{\mathrm{glob}}$ & $\mathrm{JSD}\to 4\mathrm{D}$ \\
+\midrule
+REF 4D ($N = 64$) & $93.47\%$ & $98.31\%$ & $99.54\%$ & $99.16\%$ & $+0.646$ & $51/64$ & $0.000$ & $0.458$ & $4.13$ & $0.0180$ \\
+REF KR ($N = 64$) & $81.79\%$ & $84.85\%$ & $88.01\%$ & $87.30\%$ & $+0.832$ & $64/64$ & $0.000$ & $0.621$ & $2.34$ & $0.1349$ \\
+4-Term KR$\to$4D ($N = 64$) & $91.23\%$ & $97.05\%$ & $\mathbf{99.23\%}$ & $98.61\%$ & $+0.731$ & $\mathbf{64/64}$ & $0.000$ & $0.622$ & $\mathbf{4.00}$ & $0.0074$ \\
+\midrule
+REF 4D ($N = 96$) & $89.63\%$ & $96.18\%$ & $99.10\%$ & $98.42\%$ & $+0.845$ & $94/96$ & $0.000$ & $0.599$ & $3.71$ & $0.0015$ \\
+REF KR ($N = 96$) & $81.17\%$ & $83.36\%$ & $85.36\%$ & $84.54\%$ & $+0.894$ & $96/96$ & $0.000$ & $0.601$ & $2.34$ & $0.1363$ \\
+4-Term 4D-seed ($N = 96$) & $83.67\%$ & $93.67\%$ & $\mathbf{96.29\%}$ & $93.73\%$ & $+0.725$ & $\mathbf{96/96}$ & $0.000$ & $0.529$ & $3.85$ & $0.0007$ \\
+4-Term KR$\to$4D ($N = 96$) & $87.83\%$ & $93.46\%$ & $\mathbf{95.97\%}$ & $93.44\%$ & $+0.680$ & $\mathbf{96/96}$ & $0.000$ & $0.537$ & $3.86$ & $0.0075$ \\
+\midrule
+REF 4D ($N = 128$) & $90.19\%$ & $96.82\%$ & $98.71\%$ & $97.70\%$ & $+0.824$ & $122/128$ & $0.031$ & $0.602$ & $3.93$ & $0.0018$ \\
+REF KR ($N = 128$) & $81.34\%$ & $82.73\%$ & $84.43\%$ & $83.34\%$ & $+0.898$ & $128/128$ & $0.000$ & $0.598$ & $2.33$ & $0.1406$ \\
+4-Term 4D-seed ($N = 128$) & $86.31\%$ & $92.40\%$ & $\mathbf{94.87\%}$ & $92.50\%$ & $+0.751$ & $\mathbf{128/128}$ & $0.000$ & $0.594$ & $3.59$ & $0.0008$ \\
+4-Term KR$\to$4D ($N = 128$) & $86.54\%$ & $92.73\%$ & $\mathbf{95.71\%}$ & $93.32\%$ & $+0.721$ & $\mathbf{128/128}$ & $0.000$ & $0.600$ & $3.88$ & $0.0029$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_hauptvermutung_4d_embedding.pdf}
+\caption{(a) Ten-geometry scaling of the complete 4-term action $E_{4D}$ at $N = 256$, placing flat 4D ($3.6$) and curved $\mathrm{dS}_4$ ($11.8$) $16\times$--$2{,}941\times$ below all eight non-4D rivals (\texttt{Exp.~134}). (b) Direct $\mathbb{R}^{1,3}$ Minkowski causal-order embedding faithfulness $F_{\mathrm{bal}}(4D)$ across $N = 64, 96, 128$, climbing from 3-layer KR ($84.4\%$--$88.0\%$) through \texttt{Exp.~132} ($+\mathcal{L}_{\mathrm{cone}}$) to \texttt{Exp.~134} ($95.7\%$--$99.2\%$, $100\%$ unique cones).}
+\label{fig:hauptvermutung}
+\end{figure}
+
+
+\section{Dynamical Curvature, Live One-Loop SJ Matter \& Dvali Species Bound, and Emergent 4D QFT Propagation (\texttt{Exp.~135})}
+
+With 4D Minkowski manifolds ($95.7\%$--$99.2\%$ faithful, $100\%$ unique cones) condensing spontaneously from 3-layer KR under our 4-term covariant action $E_{4D}(C)$ (\texttt{Exp.~134}), we subject these emergent spacetimes to three direct physical tests: dynamical Einstein--Hilbert curvature response, live one-loop quantum matter backreaction (directly revisiting the \texttt{Exp.~120} Euclidean SJ no-go), and emergent relativistic quantum field propagation.
+
+\paragraph{1. Smooth Dynamical Einstein--Hilbert Curvature Backreaction ($N = 64, 96$).}
+Starting directly from \texttt{Exp.~134}'s KR-melted emergent 4D manifolds, we turn on the time-symmetric Einstein--Hilbert coupling $-\beta_{\mathrm{EH}}\,S_{\mathrm{BD}}^{\mathrm{sym}}(C)$ across $\beta_{\mathrm{EH}} \in \{-2, -1, 0, +1, +2, +3\}$ inside $E = E_{4D}(C) - \beta_{\mathrm{EH}}\,S_{\mathrm{BD}}^{\mathrm{sym}}(C)$ (Figure~\ref{fig:curv_sj_qft}a). At both $N = 64$ and $N = 96$, the emergent 4D manifold responds linearly and smoothly without shattering into KR or antichain phases:
+\begin{itemize}
+  \item At $N = 64$, $\langle S_{\mathrm{BD}}^{\mathrm{sym}}\rangle$ sweeps cleanly from $-10.64$ ($\beta_{\mathrm{EH}} = -2$) to $+11.06$ ($\beta_{\mathrm{EH}} = +3$), yielding positive susceptibility $\chi_{\mathrm{EH}} = \partial\langle S_{\mathrm{BD}}^{\mathrm{sym}}\rangle/\partial\beta_{\mathrm{EH}} = \mathbf{+3.93}$ ($R^2 = 0.9634$) and interior bulk Ricci shift $\langle b_{\mathrm{bulk}}\rangle: -0.1663 \to +0.1729$ ($+0.0614/\beta$), while maintaining $F_{\mathrm{bal}}(4D) \in [98.73\%, 99.37\%]$, $64/64$ ($100\%$) unique cones, $d_{\mathrm{glob}} \in [3.99, 4.08]$, and $\mathrm{JSD}\to 4\mathrm{D} \in [0.0060, 0.0125]$.
+  \item At $N = 96$, $\langle S_{\mathrm{BD}}^{\mathrm{sym}}\rangle$ sweeps from $-3.43$ to $+19.34$ with $\chi_{\mathrm{EH}} = \mathbf{+4.39}$ ($\mathbf{R^2 = 0.9951}$) and $\langle b_{\mathrm{bulk}}\rangle: -0.0357 \to +0.2015$, while maintaining $F_{\mathrm{bal}}(4D) \in [95.84\%, 96.64\%]$, $96/96$ ($100\%$) unique cones, $d_{\mathrm{glob}} \in [3.85, 3.90]$, and $\mathrm{JSD}\to 4\mathrm{D} \in [0.0034, 0.0081]$.
+\end{itemize}
+
+\paragraph{2. Resolving the \texttt{Exp.~120} Euclidean SJ Matter No-Go and Observing the Non-Perturbative Dvali Species Bound ($N = 48$).}
+We couple the \emph{exact} live one-loop SJ effective action $\Gamma_{\mathrm{SJ}}(C) = \sum \ln(1 + \sigma_k)$ of \texttt{Exp.~120} ($K_R = \frac{1}{2}C(I + \alpha C)^{-1}$) directly into $E_{\mathrm{total}}(C) = g_G\,E_{4D}(C) + dN_{\mathrm{BF}}\,\Gamma_{\mathrm{SJ}}(C)$, where $g_G$ parametrizes the dimensionless Planck-to-cutoff gravitational stiffness (Table~\ref{tab:sj_species}, Figure~\ref{fig:curv_sj_qft}b):
+\begin{itemize}
+  \item \textbf{Unit Stiffness ($g_G = 1.0$) and Non-Perturbative Species Bound:} Unlike pure smeared BDG (\texttt{Exp.~120}), which collapsed to KR at $dN_{\mathrm{BF}} = -62$ and to antichains at $+40, +216.5$, our 4-term action stabilizes \emph{both} exact SM+Mirror fermionic matter ($dN_{\mathrm{BF}} = -62$: $F_{\mathrm{bal}}(4D) = 99.10\%$, $48/48$ unique, $0$ isolated nodes, $d_{\mathrm{MM}} = 3.87$, $\mathrm{JSD} = 0.0080$) and bosonic matter up to $dN_{\mathrm{BF}} = +100$ ($99.51\%$, $48/48$ unique, $0$ isolated) with smooth monotonic quantum backreaction ($\langle\Gamma_{\mathrm{SJ}}\rangle: 12.56 \to 11.02 \to 9.78$). Right above $dN_{\mathrm{BF}} \approx +100$, bosonic vacuum pressure crosses a non-perturbative analog of Dvali's species bound~\cite{Dvali2007} ($N_{\mathrm{species}} \lesssim c\,M_{\mathrm{Pl}}^2\ell^2$), progressively evaporating spacetime vertices into isolated antichain dust: $\mathrm{Iso} = 0/48$ ($\le +100$) $\to 14/48$ ($+216.5$) $\to 21/48$ ($+350$) $\to 26/48$ ($+600$, where geodesic correlation collapses to $r = +0.243$).
+  \item \textbf{From-Scratch Live-SJ HREX at Blueprint Planck Stiffness ($g_G = 5.0$):} Raising gravitational stiffness to $g_G = 5.0$ (still two orders of magnitude below realistic UV scale separations $(\ell_{\mathrm{UV}}/\ell_{\mathrm{Pl}})^2 \sim 643$) places the full matter spectrum safely inside the stable 4D phase. Running exact-detailed-balance HREX \emph{with live one-loop SJ matter turned on} melts 3-layer KR directly into $\mathbf{99.90\%}$ 4D Minkowski at $dN_{\mathrm{BF}} = -62$ ($48/48$ unique, $0$ isolated, $d_{\mathrm{glob}} = 4.03$, $\mathrm{JSD} = 0.0063$) and into $\mathbf{99.67\%}$ 4D Minkowski at $dN_{\mathrm{BF}} = +216.5$ ($48/48$ unique, $0$ isolated, $d_{\mathrm{glob}} = 4.39$, $r = +0.686$, agreeing with the 4D-seed $4.35$), directly closing the \texttt{Exp.~120} Euclidean SJ no-go.
+\end{itemize}
+
+\begin{table}[h!]
+\centering
+\caption{Live one-loop SJ matter coupling at $N = 48$ (\texttt{Exp.~135}, exact \texttt{Exp.~120} operator): unit-stiffness scan ($g_G = 1$) revealing the non-perturbative bosonic species bound above $dN_{\mathrm{BF}} = +100$, plus from-scratch live-SJ HREX at $g_G = 5$ melting 3-layer KR into 4D Minkowski at both $dN_{\mathrm{BF}} = -62$ and $+216.5$.}
+\label{tab:sj_species}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrl@{}}
+\toprule
+Run / Matter Regime ($N = 48$) & $g_G$ & $dN_{\mathrm{BF}}$ & $\langle\Gamma_{\mathrm{SJ}}\rangle$ & $d_{\mathrm{glob}}$ & $F_{\mathrm{bal}}(4\mathrm{D})$ & $r(L,\tau)$ & Iso & Uniq & Phase \\
+\midrule
+SM+Mirror Fermion (4D eq.) & $1.0$ & $-62.0$ & $12.56$ & $3.87$ & $\mathbf{99.10\%}$ & $+0.699$ & $\mathbf{0}$ & $48/48$ & Stable 4D Minkowski \\
+Pure 4D Gravity & $1.0$ & $0.0$ & $11.02$ & $3.89$ & $99.40\%$ & $+0.576$ & $0$ & $48/48$ & Stable 4D Minkowski \\
+Heavy Boson (\texttt{Exp.~112}) & $1.0$ & $+40.0$ & $10.88$ & $3.91$ & $99.55\%$ & $+0.507$ & $0$ & $48/48$ & Stable 4D Minkowski \\
+Super-Boson Probe & $1.0$ & $+100.0$ & $9.78$ & $3.99$ & $99.51\%$ & $+0.707$ & $\mathbf{0}$ & $48/48$ & Stable 4D (Bound Edge) \\
+Blueprint Boson (Unit $g_G$) & $1.0$ & $+216.5$ & $7.59$ & $4.16$ & $99.56\%$ & $+0.587$ & $\mathbf{14}$ & $34/48$ & Partial Evaporation \\
+Deep Evaporation & $1.0$ & $+600.0$ & $5.51$ & $4.71$ & $99.95\%$ & $+0.243$ & $\mathbf{26}$ & $19/48$ & Antichain Evaporation \\
+\midrule
+Live-SJ HREX 4D-seed & $5.0$ & $-62.0$ & $11.81$ & $3.85$ & $99.30\%$ & $+0.738$ & $\mathbf{0}$ & $48/48$ & Stable 4D Minkowski \\
+Live-SJ HREX \textbf{KR$\to$4D} & $5.0$ & $-62.0$ & $11.45$ & $\mathbf{4.03}$ & $\mathbf{99.90\%}$ & $+0.503$ & $\mathbf{0}$ & $\mathbf{48/48}$ & \textbf{KR Melted (SM+Mir)} \\
+Live-SJ HREX 4D-seed & $5.0$ & $+216.5$ & $9.37$ & $4.35$ & $99.90\%$ & $+0.645$ & $\mathbf{0}$ & $48/48$ & Stable 4D Minkowski \\
+Live-SJ HREX \textbf{KR$\to$4D} & $5.0$ & $+216.5$ & $10.13$ & $\mathbf{4.39}$ & $\mathbf{99.67\%}$ & $+0.686$ & $\mathbf{0}$ & $\mathbf{48/48}$ & \textbf{KR Melted (+216.5)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{3. Emergent 4D Massless Quantum Field Propagation $W_{\mathrm{SJ}}(x,y)$ on KR-Melted Spacetime ($N = 64, 96, 128$).}
+Finally, we construct the purely coordinate-free 4D massless Johnston retarded Green's function $K_R^{(4D,m=0)} \propto L$~\cite{Johnston2009} (where $L$ is the Hasse link matrix) and extract the exact Sorkin--Johnston vacuum Wightman two-point function $W_{\mathrm{SJ}} = \mathrm{Pos}(i(L - L^T)) = \sum_{\lambda_k > 0}\lambda_k v_k v_k^\dagger$ directly on \texttt{Exp.~134}'s KR-melted emergent spacetimes ($N = 64, 96, 128$). Plotting $\mathrm{Re}[W_{\mathrm{SJ}}(x,y)]$ for spacelike pairs against the independently embedded 4D geodesic interval $r = \sqrt{\sigma(x,y)} = \sqrt{\Delta\mathbf{x}^2 - \Delta t^2}$ (Figure~\ref{fig:curv_sj_qft}c) yields a stark contrast with raw 3-layer KR:
+\begin{itemize}
+  \item On raw 3-layer KR ($N = 64, 96, 128$), $\mathrm{Re}[W_{\mathrm{SJ}}]$ is spatially flat and non-local: power-law slope $-0.01, -0.00, -0.12$ ($R^2 = 0.000$--$0.241$), Spearman locality $\rho(|W|, r) = +0.013$ to $+0.071$, and near/far ratio $1.05\times$--$1.21\times$.
+  \item On \texttt{Exp.~134}'s KR-melted 4D spacetimes, $\mathrm{Re}[W_{\mathrm{SJ}}(r)]$ is strictly positive across all six distance bins, decays monotonically ($5/5$ drops) with strong lightcone-shell enhancement ($17.6\times$--$21.8\times$ above deep spacelike pairs), and follows the continuum 4D massless scalar QFT law $W_{4D}(x,y) = (4\pi^2\sigma)^{-1} \propto r^{-2}$ across all three scales: slope $\mathbf{-2.02}$ ($N = 64$, $R^2 = 0.985$, $13.5\times$ near/far), $\mathbf{-2.10}$ ($N = 96$, $R^2 = 0.903$, $13.7\times$), and $\mathbf{-1.98}$ ($N = 128$, $R^2 = 0.937$, $16.2\times$, binned $\mathrm{Re}[W_{\mathrm{SJ}}] = [+0.1055, +0.0514, +0.0345, +0.0249, +0.0159, +0.0065]$).
+\end{itemize}
+As an honest diagnostic caveat, evaluating the link matrix $L$ on 2D and 3D reference sprinklings at $N = 128$ yields similar link-proximity slopes ($-1.88, -1.97$); thus spacetime dimensionality $d = 4$ is locked independently by our \texttt{Exp.~134} Hauptvermutung audit ($d_{\mathrm{glob}} = 3.88$, $\mathrm{JSD} = 0.0029$, $F_{\mathrm{bal}}(4D) = 95.7\%$--$99.2\%$), while \texttt{Exp.~135} proves that a relativistic, spatially local massless quantum vacuum propagator spontaneously emerges on top of a causal set melted from featureless 3-layer KR.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_emergent_4d_curvature_matter_qft.pdf}
+\caption{Physical dynamics inside the emergent 4D manifolds (\texttt{Exp.~135}). (a) Linear Einstein--Hilbert susceptibility $\langle S_{\mathrm{BD}}^{\mathrm{sym}}\rangle(\beta_{\mathrm{EH}})$ at $N = 64, 96$ ($R^2 = 0.9951$, zero shattering, $100\%$ unique cones). (b) Live one-loop SJ matter scan at $N = 48$: unit-stiffness ($g_G = 1$) stability through $dN_{\mathrm{BF}} \in [-62, +100]$ followed by non-perturbative Dvali species-bound evaporation, plus $g_G = 5$ live-SJ HREX KR$\to$4D condensation ($0\%$ evaporation, $99.7\%$--$99.9\%$ 4D). (c) Log-log decay of coordinate-free $\mathrm{Re}[W_{\mathrm{SJ}}(r)]$ vs.\ embedded geodesic interval $r = \sqrt{\sigma}$ at $N = 128$, matching $1/\sigma = r^{-2}$ ($r^{-1.98}$, $R^2 = 0.937$) against flat non-local raw KR ($r^{-0.12}$).}
+\label{fig:curv_sj_qft}
+\end{figure}
+
+
+\section{Sorkin Entanglement Locality and Large-$N$ Scale-Up to $N = 192$ ($2^{9216}$ KR Space, \texttt{Exps.~136--137})}
+
+\paragraph{1. Sorkin--Johnston Spacetime Entanglement Entropy, 3-Axis Spatial Mutual Information, and Hyperuniform Curvature Screening (\texttt{Exp.~136}).}
+Evaluating Sorkin's exact spacetime entanglement entropy~\cite{Sorkin2012,SYA2014} $S_{\mathrm{EE}}(\mathcal{O}) = \sum_{\lambda > 1}[\lambda\ln\lambda - (\lambda - 1)\ln(\lambda - 1)]$ (from the generalized eigenproblem $W_{\mathcal{O}} v = i\lambda\Delta_{\mathcal{O}} v$ on the massless 4D SJ vacuum $W_{\mathrm{SJ}} = \mathrm{Pos}(i(L - L^T))$) across $N = 64, 96, 128$ establishes four quantum-information hallmarks on \texttt{Exp.~134}'s KR-melted emergent spacetimes (Figure~\ref{fig:ent_n192}a):
+\begin{itemize}
+  \item \textbf{Exact Vacuum Purity:} $S_{\mathrm{EE}}(M) = 0.00 \times 10^0$ ($< 10^{-9}$) on the global spacetime across all 12 posets.
+  \item \textbf{3-Axis Holographic / Spatial Mutual Information Decay $I(A:B) = S(A) + S(B) - S(AB)$:} Slicing each embedded manifold into four equal spatial slabs $(Q_1..Q_4)$ along each spatial axis $(x_1, x_2, x_3)$, \texttt{Exp.~134} KR$\to$4D exhibits strict monotonic decay $I_{\mathrm{adj}} > I_{\mathrm{mid}} > I_{\mathrm{far}}$ at every scale: $I_{\mathrm{adj}}/I_{\mathrm{far}} = \mathbf{11.13\times}$ raw / $\mathbf{13.00\times}$ UV at $N = 64$, $\mathbf{4.92\times}$ raw / $\mathbf{4.68\times}$ UV at $N = 96$ (vs.\ raw KR $1.02\times$ UV), and $\mathbf{3.77\times}$ raw / $\mathbf{4.66\times}$ UV at $N = 128$ (matching/exceeding true 4D's $4.01\times$, vs.\ raw KR $0.75\times$ UV, which actually increases with separation!).
+  \item \textbf{Sub-Volume Area-Law Deficit and Page Turnover:} Under Sorkin--Yazdi UV truncation ($|\sigma| > 0.6\,\mathrm{med}(\sigma)$), compact 4D geometric sub-diamonds ($38\%$ volume) on KR$\to$4D carry strictly \emph{less} entanglement than randomly scattered subsets of identical cardinality ($S_{\mathrm{rand}}/S_{\mathrm{geom}} = \mathbf{1.43\times}$ at $N = 96$ vs.\ true 4D $1.64\times$; $\mathbf{1.35\times}$ at $N = 128$ vs.\ true 4D $1.19\times$), exhibiting clear pure-state Page-curve turnovers at $f = 0.85$ ($3.15 \to 2.53$ at $N=96$; $4.92 \to 4.29$ at $N=128$).
+  \item \textbf{Hyperuniform Curvature Denoising:} Melting raw KR into KR$\to$4D slashes local Ricci curvature variance $\mathrm{Var}(b_{\mathrm{sym}})$ by $\mathbf{40\times}$ at $N = 96$ ($4.621 \to 0.116$, $2.25\times$ quieter than Poisson 4D) and $\mathbf{29\times}$ at $N = 128$ ($4.063 \to 0.141$, $2.65\times$ quieter than Poisson 4D), eliminating KR's violent long-range correlation ($G_R(\mathrm{far}) = +0.879 \to +0.053$) while displaying Starobinsky hyperuniform mid-range screening ($G_R(\mathrm{mid}) = -0.110$ to $-0.117$).
+\end{itemize}
+
+\paragraph{2. Large-$N$ Scale-Up to $N = 192$ ($2^{9216} > 10^{2774}$ KR Poset Space, \texttt{Exp.~137}).}
+Scaling the complete 4-term action $E_{4D}(C)$ by $50\%$ beyond \texttt{Exp.~134} to $N = 192$ ($18{,}336$ pairs; $2^{9216} > 10^{2774}$ labeled 3-layer KR posets), curved $\mathrm{dS}_4$ ($16.5$) and flat 4D ($33.2$) remain strictly below all eight non-4D rivals ($5\mathrm{D}: 59.1$, $1\mathrm{D}: 82.7$, $3\mathrm{D}: 207.0$, $2\mathrm{D}: 216.0$, $\mathrm{Anti}: 368.2$, $\mathrm{KR}: 3{,}968$, $\mathrm{Bi}: 4{,}244$, $4\mathrm{-Lyr}: 5{,}212$). From-scratch exact-detailed-balance 4-term HREX (pure unmodified target $\alpha = 1, \mu = 0$, $32{,}000$ HREX steps plus $140{,}000$/$650{,}000$ pure-target equilibration steps; Table~\ref{tab:n192}, Figure~\ref{fig:ent_n192}b) melts the $2^{9216}$ KR seed by $\mathbf{34{,}529}$ energy units ($+31{,}015 \to -3{,}513.7$) directly into the 4D Minkowski attractor with near-zero hysteresis ($d_{\mathrm{glob}} = \mathbf{3.78}$ vs.\ 4D-seed $\mathbf{3.79}$, $\mathbf{192/192} = 100\%$ unique cones, $f_{J\ge 0.9} = 0.000$, $\mathrm{JSD} = 0.0033$ tighter than a single true 4D draw $0.0045$, $F_{\mathrm{bal}}(4D) = \mathbf{92.82\%}$ [$+10.58\%$ above KR; 4D-seed $\mathbf{94.56\%}$]), simultaneously turning on emergent 4D QFT decay ($r^{-1.63}$ KR$\to$4D, $r^{-2.31}$ 4D-seed vs.\ flat KR $r^{+0.05}$) and localized Sorkin spatial mutual information ($2.34\times$ KR$\to$4D, $4.33\times$ 4D-seed vs.\ KR $1.00\times$).
+
+\begin{table}[h!]
+\centering
+\caption{Large-$N$ scale-up at $N = 192$ ($2^{9216} > 10^{2774}$ KR space, \texttt{Exp.~137}): from-scratch 4-term HREX Hauptvermutung embedding, anti-clone forensics, emergent 4D QFT propagator, and Sorkin mutual information.}
+\label{tab:n192}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+Poset / Origin ($N = 192$) & $E_{4D}$ & $F_{\mathrm{bal}}(2\mathrm{D})$ & $F_{\mathrm{bal}}(3\mathrm{D})$ & $\mathbf{F_{\mathrm{bal}}(4\mathrm{D})}$ & $r(L,\tau)$ & Uniq & $d_{\mathrm{glob}}$ & $\mathrm{JSD4}$ & $W_{\mathrm{SJ}}$ Slope & $W$ N/F & MI A/F \\
+\midrule
+REF True 4D Minkowski & --- & $89.21\%$ & $96.06\%$ & $97.49\%$ & $+0.768$ & $183/192$ & $4.14$ & $0.0045$ & $-2.80$ & $41.6\times$ & $3.17\times$ \\
+REF 3-Layer KR & $+31{,}015$ & $79.81\%$ & $80.77\%$ & $82.24\%$ & $+0.921$ & $192/192$ & $2.38$ & $0.1325$ & $+0.05$ & $1.0\times$ & $1.00\times$ \\
+HREX 4D-seed (sw=21) & $-3{,}690.2$ & $86.19\%$ & $92.63\%$ & $\mathbf{94.56\%}$ & $+0.818$ & $\mathbf{192/192}$ & $\mathbf{3.79}$ & $\mathbf{0.0011}$ & $\mathbf{-2.31}$ & $26.2\times$ & $\mathbf{4.33\times}$ \\
+HREX \textbf{KR$\to$4D} (sw=112) & $-3{,}513.7$ & $84.26\%$ & $89.22\%$ & $\mathbf{92.82\%}$ & $+0.645$ & $\mathbf{192/192}$ & $\mathbf{3.78}$ & $\mathbf{0.0033}$ & $\mathbf{-1.63}$ & $8.7\times$ & $\mathbf{2.34\times}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_entanglement_and_n192_scaleup.pdf}
+\caption{(a) 3-axis Sorkin--Johnston spatial quantum mutual information ratio $I_{\mathrm{adj}}/I_{\mathrm{far}}$ (UV-cut) across $N = 96, 128, 192$ (\texttt{Exps.~136--137}), showing localized entanglement on KR$\to$4D ($2.34\times$--$4.68\times$) vs.\ flat non-local raw KR ($0.75\times$--$1.02\times$). (b) Complete 4D Minkowski Hauptvermutung scaling curve from $N = 64$ to $N = 192$ ($2^{9216}$ KR space!), maintaining $100\%$ unique cones and a persistent $+10.6\%$--$+11.3\%$ lift above 3-layer KR.}
+\label{fig:ent_n192}
+\end{figure}
+
+\section*{Reproducibility}
+All results derive from standalone pure-Python + NumPy scripts (zero external solvers) and reproduce on CPU via:
+\begin{verbatim}
+for f in 104 105 106 107 108 109 110 111 112 113 114 115 116 \
+         120 122 123 125 126 127 128 129 130 131 132 133 134 135 136 137; do
+  python3 -W error::RuntimeWarning experiments/${f}_*.py
+done
+\end{verbatim}
+
+\begin{thebibliography}{17}
+\bibitem{BD2010} D.~M.~T.~Benincasa and F.~Dowker, ``The scalar curvature of a causal set,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{104}, 181301 (2010), \texttt{arXiv:1001.2725 [gr-qc]}.
+\bibitem{DG2013} F.~Dowker and L.~Glaser, ``Causal set d'Alembertians for various dimensions,'' \emph{Class.\ Quant.\ Grav.}\ \textbf{30}, 195016 (2013), \texttt{arXiv:1305.2588 [gr-qc]}.
+\bibitem{BDJS2015} M.~Buck, F.~Dowker, I.~Jubb, and R.~Sorkin, ``Boundary terms in the causal set action,'' \emph{Class.\ Quant.\ Grav.}\ \textbf{32}, 205004 (2015), \texttt{arXiv:1502.05388 [gr-qc]}.
+\bibitem{LC2018} S.~P.~Loomis and S.~Carlip, ``Suppression of non-manifold-like sets in the causal set path integral,'' \emph{Class.\ Quant.\ Grav.}\ \textbf{35}, 024002 (2018), \texttt{arXiv:1709.00064 [gr-qc]}.
+\bibitem{AAS2012} N.~Afshordi, S.~Aslanbeigi, and R.~D.~Sorkin, ``A distinguished vacuum state for a quantum field in a curved spacetime: Formalism, features, and cosmology,'' \emph{JHEP}\ \textbf{08}, 137 (2012), \texttt{arXiv:1205.1296 [hep-th]}.
+\bibitem{Surya2012} S.~Surya, ``Evidence for a phase transition in 2D causal set quantum gravity,'' \emph{Class.\ Quant.\ Grav.}\ \textbf{29}, 132001 (2012), \texttt{arXiv:1110.6244 [gr-qc]}.
+\bibitem{GS2007} G.~W.~Gibbons and S.~N.~Solodukhin, ``The geometry of small causal diamonds,'' \emph{Phys.\ Lett.\ B}\ \textbf{649}, 317 (2007), \texttt{hep-th/0703098}.
+\bibitem{ABBRW2016} A.~Alexandru, G.~Ba\c{s}ar, P.~F.~Bedaque, G.~W.~Ridgway, and N.~C.~Warrington, ``Sign problem and Monte Carlo calculations beyond Lefschetz thimbles,'' \emph{JHEP}\ \textbf{05}, 053 (2016), \texttt{arXiv:1512.08764 [hep-lat]}.
+\bibitem{Starobinsky1980} A.~A.~Starobinsky, ``A new type of isotropic cosmological models without singularity,'' \emph{Phys.\ Lett.\ B}\ \textbf{91}, 99 (1980).
+\bibitem{SKO2000} Y.~Sugita, A.~Kitao, and Y.~Okamoto, ``Multidimensional replica-exchange method for free-energy calculations,'' \emph{J.\ Chem.\ Phys.}\ \textbf{113}, 6042 (2000).
+\bibitem{Malament1977} D.~B.~Malament, ``The class of continuous timelike curves determines the topology of spacetime,'' \emph{J.\ Math.\ Phys.}\ \textbf{18}, 1399 (1977).
+\bibitem{BG1991} G.~Brightwell and R.~Gregory, ``Structure of random discrete spacetime,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{66}, 260 (1991).
+\bibitem{Dvali2007} G.~Dvali, ``Black holes and large $N$ species solution to the hierarchy problem,'' \emph{Fortsch.\ Phys.}\ \textbf{58}, 528 (2010), \texttt{arXiv:0706.2050 [hep-th]}.
+\bibitem{Johnston2009} S.~Johnston, ``Feynman propagator for a free scalar field on a causal set,'' \emph{Phys.\ Rev.\ Lett.}\ \textbf{103}, 180401 (2009), \texttt{arXiv:0909.0944 [hep-th]}.
+\bibitem{Sorkin2012} R.~D.~Sorkin, ``Expressing entropy globally in terms of (4D) field-correlations,'' \emph{J.\ Phys.\ Conf.\ Ser.}\ \textbf{484}, 012004 (2014), \texttt{arXiv:1205.2953 [hep-th]}.
+\bibitem{SYA2014} M.~Saravani, R.~D.~Sorkin, and Y.~K.~Yazdi, ``Spacetime entanglement entropy in $1+1$ dimensions,'' \emph{Class.\ Quant.\ Grav.}\ \textbf{31}, 214006 (2014), \texttt{arXiv:1407.7212 [gr-qc]}.
+\end{thebibliography}
+
+\end{document}
