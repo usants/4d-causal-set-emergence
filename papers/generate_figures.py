@@ -1360,6 +1360,145 @@ def build_fig13_adversarial_ring_and_v3():
     save_fig("fig13_adversarial_ring_and_unified_v3", "".join(s))
 
 
+def build_fig14_forensic_audit_and_ergodic_pn():
+    """Exps 141-142: (a) Strictly non-negative covariant Sym_M6 9-geometry ranking at N=192
+    (zero -C_Alex runaway, identical law across all N) with Exp 141 forensic summary;
+    (b) Full P_N spatial-metricity ablation (NoMetric expander vs Sym_M6 3-start convergence
+    4D = Ring = Empty) and honest open KR <-> 4D first-order coexistence frontier."""
+    W, H = 760, 360
+    s = [svg_header(W, H)]
+    s.append(f'<text x="380" y="22" text-anchor="middle" class="title" style="font-size:13.2px;">Forensic Audit, Strictly Non-Negative Sym_M6 Action, &amp; Full P_N Ergodic Dynamics (Exps. 141–142)</text>')
+
+    y0, ph = 56, 232
+
+    # -------- Left panel (a): Sym_M6 strictly non-negative 9-geometry ranking at N = 192 --------
+    x0, pw0 = 112, 266
+    s.append(f'<text x="{x0+pw0/2}" y="44" text-anchor="middle" class="sub" style="font-size:11.2px;">(a) Strictly Non-Negative Sym_M6 Ranking (N = 192)</text>')
+
+    lmin, lmax = 3.0, 4.48
+    def lx(val):
+        return x0 + pw0 * (math.log10(max(val, 1000.0)) - lmin) / (lmax - lmin)
+
+    for v_tick, lbl in [(1000, "1k"), (2000, "2k"), (4000, "4k"), (8000, "8k"), (16000, "16k")]:
+        xx = lx(v_tick)
+        s.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y0+ph}" stroke="{C_LIGHT}" stroke-width="0.8"/>')
+        s.append(f'<text x="{xx:.1f}" y="{y0+ph+16}" text-anchor="middle" class="tick">{lbl}</text>')
+
+    geoms = [
+        ("Fresh 4D Diamond", 1596.5, C_TEAL, "1,597 (#1, 8/8)"),
+        ("Fresh 2D Diamond", 1767.1, C_GRAY, "1,767"),
+        ("Fresh 5D Diamond", 1921.0, C_GRAY, "1,921"),
+        ("Fresh 3D Diamond", 2302.9, C_GRAY, "2,303"),
+        ("4D Slab Box",      2434.4, C_AMBER, "2,434 (6/8)"),
+        ("Astra-Ring16",     3381.0, C_RED,   "3,381 (2/8)"),
+        ("3-Sheet Sp. KR",   3791.7, C_RED,   "3,792 (4/8)"),
+        ("Random ER-TC",     8363.5, C_AMBER, "8,364 (3/8)"),
+        ("Random 3-Lyr KR", 14656.8, C_RED,   "14,657 (2/8)"),
+    ]
+    row_h = ph / len(geoms)
+    bh = row_h * 0.62
+    for idx, (g, val, col, tag) in enumerate(geoms):
+        cy = y0 + (idx + 0.5) * row_h
+        xv = lx(val)
+        fw = "700" if idx in (0, 5, 8) else "400"
+        s.append(f'<rect x="{x0:.1f}" y="{cy-bh/2:.1f}" width="{max(4.0, xv-x0):.1f}" height="{bh:.1f}" fill="{col}" rx="1.8" opacity="0.88"/>')
+        # Place label inside bar if near right edge, else to right
+        if val > 10000:
+            s.append(f'<text x="{xv-5:.1f}" y="{cy+3.2:.1f}" text-anchor="end" class="note" style="font-size:8.0px;font-weight:700;fill:#FFFFFF;">{tag}</text>')
+        else:
+            s.append(f'<text x="{xv+4:.1f}" y="{cy+3.2:.1f}" class="note" style="font-size:8.0px;font-weight:{fw};fill:{col if col in (C_TEAL, C_RED) else "#334155"};">{tag}</text>')
+        s.append(f'<text x="{x0-6}" y="{cy+3.3:.1f}" text-anchor="end" class="tick" style="font-size:8.6px;font-weight:{fw};">{g}</text>')
+
+    # Compact forensic callout box in open top-right white space of panel (a) (zero bar/label overlap!)
+    s.append(f'<rect x="{x0+116}" y="{y0+26}" width="144" height="52" fill="#FFFFFF" fill-opacity="0.96" stroke="{C_LIGHT}" stroke-width="0.9" rx="3"/>')
+    s.append(f'<text x="{x0+122}" y="{y0+40}" class="note" style="font-size:7.6px;font-weight:700;fill:{C_NAVY};">Exp. 141 Audit &amp; P_N Proof:</text>')
+    s.append(f'<text x="{x0+122}" y="{y0+53}" class="note" style="font-size:7.3px;fill:{C_RED};">137/140 KR: 83–95% hol (4/8)</text>')
+    s.append(f'<text x="{x0+122}" y="{y0+66}" class="note" style="font-size:7.3px;fill:{C_TEAL};">P₄/P₅ Move A+B: |T−Tᵀ|=0</text>')
+
+    s.append(f'<rect x="{x0}" y="{y0}" width="{pw0}" height="{ph}" fill="none" stroke="#334155" stroke-width="1"/>')
+    s.append(f'<text x="{x0+pw0/2}" y="{y0+ph+36}" text-anchor="middle" class="label" style="font-size:10.5px;">E_Sym (Strictly ≥ 0, Lower = Preferred, Log Scale)</text>')
+
+    # -------- Right panel (b): Spatial-Metricity Ablation & Full P_N Convergence (J_2hop vs d_g) --------
+    x1, pw1 = 446, 296
+    s.append(f'<text x="{x1+pw1/2}" y="44" text-anchor="middle" class="sub" style="font-size:11.2px;">(b) Full P_N Convergence &amp; Metricity Ablation (Exp. 142)</text>')
+
+    jmin, jmax = 0.13, 0.44
+    dmin, dmax = 2.15, 4.35
+    def ax1(j): return x1 + pw1 * (j - jmin) / (jmax - jmin)
+    def ay1(d): return y0 + ph * (dmax - d) / (dmax - dmin)
+
+    for jt in [0.15, 0.20, 0.25, 0.30, 0.35, 0.40]:
+        xx = ax1(jt)
+        s.append(f'<line x1="{xx:.1f}" y1="{y0}" x2="{xx:.1f}" y2="{y0+ph}" stroke="{C_LIGHT}" stroke-width="0.7"/>')
+        s.append(f'<text x="{xx:.1f}" y="{y0+ph+16}" text-anchor="middle" class="tick">{jt:.2f}</text>')
+    for dt in [2.5, 3.0, 3.5, 4.0]:
+        yy = ay1(dt)
+        s.append(f'<line x1="{x1}" y1="{yy:.1f}" x2="{x1+pw1}" y2="{yy:.1f}" stroke="{C_LIGHT}" stroke-width="0.8"/>')
+        s.append(f'<text x="{x1-6}" y="{yy+3.5:.1f}" text-anchor="end" class="tick">{dt:.1f}</text>')
+
+    # Reference 4D target band (J2h in [0.23, 0.32], d_g in [3.50, 4.15])
+    s.append(f'<rect x="{ax1(0.23):.1f}" y="{ay1(4.15):.1f}" width="{ax1(0.32)-ax1(0.23):.1f}" height="{ay1(3.50)-ay1(4.15):.1f}" fill="{C_TEAL}" opacity="0.11" stroke="{C_TEAL}" stroke-width="0.9" stroke-dasharray="3,2" rx="4"/>')
+    # Non-spatial expander band (J2h in [0.14, 0.20], d_g in [3.65, 4.10])
+    s.append(f'<rect x="{ax1(0.14):.1f}" y="{ay1(4.10):.1f}" width="{ax1(0.20)-ax1(0.14):.1f}" height="{ay1(3.65)-ay1(4.10):.1f}" fill="{C_AMBER}" opacity="0.10" stroke="{C_AMBER}" stroke-width="0.9" stroke-dasharray="3,2" rx="4"/>')
+    s.append(f'<line x1="{x1}" y1="{ay1(4.0):.1f}" x2="{x1+pw1}" y2="{ay1(4.0):.1f}" stroke="{C_NAVY}" stroke-width="0.9" stroke-dasharray="4,3" opacity="0.5"/>')
+
+    s.append('<defs>'
+             f'<marker id="arrG14" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{C_TEAL}"/></marker>'
+             f'<marker id="arrR14" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="{C_RED}"/></marker>'
+             '</defs>')
+
+    # Arrow showing ablation shift (NoMetric -> Sym_M6)
+    s.append(f'<line x1="{ax1(0.185):.1f}" y1="{ay1(3.86):.1f}" x2="{ax1(0.242):.1f}" y2="{ay1(3.86):.1f}" stroke="{C_TEAL}" stroke-width="1.8" marker-end="url(#arrG14)"/>')
+    s.append(f'<text x="{ax1(0.214):.1f}" y="{ay1(3.93):.1f}" text-anchor="middle" class="note" style="font-size:7.6px;font-weight:700;fill:{C_TEAL};">+L_metric</text>')
+
+    # Arrow showing KR partial melt (Raw KR -> M3 KR at N=64)
+    s.append(f'<line x1="{ax1(0.420):.1f}" y1="{ay1(2.36):.1f}" x2="{ax1(0.346):.1f}" y2="{ay1(2.77):.1f}" stroke="{C_RED}" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrR14)"/>')
+
+    # Data points from bit-for-bit deterministic Exp 142 output
+    # NoMetric (w_m = 0) expander points (amber squares)
+    for jv, dv in [(0.173, 3.82), (0.157, 3.94)]:
+        s.append(f'<rect x="{ax1(jv)-3.8:.1f}" y="{ay1(dv)-3.8:.1f}" width="7.6" height="7.6" fill="{C_AMBER}" stroke="#FFFFFF" stroke-width="0.8"/>')
+    s.append(f'<text x="{x1+8:.1f}" y="{ay1(3.52):.1f}" text-anchor="start" class="note" style="font-size:7.7px;font-weight:700;fill:{C_AMBER};">NoMetric (w_m=0)</text>')
+    s.append(f'<text x="{x1+8:.1f}" y="{ay1(3.38):.1f}" text-anchor="start" class="note" style="font-size:7.3px;fill:{C_AMBER};">4D &amp; Empty→Expander</text>')
+
+    # Fresh 4D reference star/navy dot
+    s.append(f'<circle cx="{ax1(0.292):.1f}" cy="{ay1(3.93):.1f}" r="4.8" fill="{C_NAVY}" stroke="#FFFFFF" stroke-width="1.0"/>')
+    s.append(f'<text x="{ax1(0.298):.1f}" y="{ay1(4.19):.1f}" text-anchor="start" class="note" style="font-size:7.9px;font-weight:700;fill:{C_NAVY};">Fresh 4D Ref</text>')
+
+    # N=48 Pure-beta converged 3-start cluster (teal circles): 4D, Ring, Empty
+    for jv, dv in [(0.258, 3.43), (0.260, 3.73), (0.244, 3.85)]:
+        s.append(f'<circle cx="{ax1(jv):.1f}" cy="{ay1(dv):.1f}" r="4.0" fill="{C_TEAL}" stroke="#FFFFFF" stroke-width="0.8"/>')
+    # N=64 Sym_M6 converged 3-start cluster (blue circles): 4D, Ring, Empty
+    for jv, dv in [(0.267, 3.95), (0.284, 3.70), (0.240, 4.04)]:
+        s.append(f'<circle cx="{ax1(jv):.1f}" cy="{ay1(dv):.1f}" r="4.0" fill="{C_BLUE}" stroke="#FFFFFF" stroke-width="0.8"/>')
+
+    s.append(f'<text x="{ax1(0.326):.1f}" y="{ay1(3.84):.1f}" text-anchor="start" class="note" style="font-size:7.8px;font-weight:700;fill:{C_BLUE};">N=64 Sym_M6</text>')
+    s.append(f'<text x="{ax1(0.326):.1f}" y="{ay1(3.71):.1f}" text-anchor="start" class="note" style="font-size:7.4px;fill:#334155;">4D=Ring=Empty</text>')
+    s.append(f'<text x="{ax1(0.326):.1f}" y="{ay1(3.56):.1f}" text-anchor="start" class="note" style="font-size:7.8px;font-weight:700;fill:{C_TEAL};">N=48 Pure-β PT</text>')
+    s.append(f'<text x="{ax1(0.326):.1f}" y="{ay1(3.43):.1f}" text-anchor="start" class="note" style="font-size:7.4px;fill:#334155;">hol=0%, mK=6–11</text>')
+
+    # KR points (raw KR and melted N=64 KR -> open coexistence barrier)
+    s.append(f'<polygon points="{ax1(0.422):.1f},{ay1(2.36)-4.8:.1f} {ax1(0.422)+4.8:.1f},{ay1(2.36):.1f} {ax1(0.422):.1f},{ay1(2.36)+4.8:.1f} {ax1(0.422)-4.8:.1f},{ay1(2.36):.1f}" fill="{C_RED}" stroke="#FFFFFF" stroke-width="0.8"/>')
+    s.append(f'<text x="{ax1(0.422)-4:.1f}" y="{ay1(2.22):.1f}" text-anchor="end" class="note" style="font-size:7.6px;font-weight:700;fill:{C_RED};">Raw KR (hol=100%)</text>')
+
+    s.append(f'<polygon points="{ax1(0.338):.1f},{ay1(2.85)-4.8:.1f} {ax1(0.338)+4.8:.1f},{ay1(2.85):.1f} {ax1(0.338):.1f},{ay1(2.85)+4.8:.1f} {ax1(0.338)-4.8:.1f},{ay1(2.85):.1f}" fill="{C_RED}" opacity="0.85" stroke="#FFFFFF" stroke-width="0.8"/>')
+    s.append(f'<text x="{ax1(0.328):.1f}" y="{ay1(2.98):.1f}" text-anchor="end" class="note" style="font-size:7.6px;font-weight:700;fill:{C_RED};">N=64 KR Melted (hol=14%)</text>')
+    s.append(f'<text x="{ax1(0.328):.1f}" y="{ay1(2.85):.1f}" text-anchor="end" class="note" style="font-size:7.2px;fill:#64748B;">Open 1st-order wall (ΔE≈+265)</text>')
+
+    # Legend box bottom-left of panel (b)
+    s.append(f'<rect x="{x1+8}" y="{y0+ph-46}" width="150" height="40" fill="#FFFFFF" fill-opacity="0.95" stroke="{C_LIGHT}" stroke-width="0.8" rx="3"/>')
+    s.append(f'<text x="{x1+14}" y="{y0+ph-33}" class="note" style="font-size:7.5px;font-weight:700;fill:{C_NAVY};">Full P_N (No e(P) Bias):</text>')
+    s.append(f'<text x="{x1+14}" y="{y0+ph-21}" class="note" style="font-size:7.3px;fill:#334155;">3 starts (4D, Ring, Empty) overlap</text>')
+    s.append(f'<text x="{x1+14}" y="{y0+ph-10}" class="note" style="font-size:7.3px;fill:{C_RED};">KR↔4D barrier &amp; N≥96 lag open</text>')
+
+    s.append(f'<rect x="{x1}" y="{y0}" width="{pw1}" height="{ph}" fill="none" stroke="#334155" stroke-width="1"/>')
+    s.append(f'<text x="{x1+pw1/2}" y="{y0+ph+36}" text-anchor="middle" class="label" style="font-size:10.5px;">2-Hop Spatial Metricity J_2hop (Expander ≈ 0.17, 4D ≈ 0.28)</text>')
+    s.append(f'<text x="{x1-34}" y="{y0+ph/2}" text-anchor="middle" transform="rotate(-90 {x1-34} {y0+ph/2})" class="label" style="font-size:10.5px;">Myrheim–Meyer Dimension d_glob</text>')
+
+    s.append('</svg>')
+    save_fig("fig14_forensic_audit_and_ergodic_pn", "".join(s))
+
+
 if __name__ == "__main__":
     build_fig1_ds4_regions()
     build_fig2_continuum_convergence()
@@ -1374,3 +1513,4 @@ if __name__ == "__main__":
     build_fig11_curvature_matter_qft()
     build_fig12_entanglement_and_n192()
     build_fig13_adversarial_ring_and_v3()
+    build_fig14_forensic_audit_and_ergodic_pn()
